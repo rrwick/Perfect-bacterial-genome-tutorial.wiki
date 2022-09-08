@@ -1,3 +1,6 @@
 * [[Home]]
 * [[Sample S. aureus data]]
+* [[Tutorial (easy)]]
+* [[Tutorial (medium)]]
+* [[Tutorial (hard)]]
 * [[R9.4.1 vs R10.4]]
