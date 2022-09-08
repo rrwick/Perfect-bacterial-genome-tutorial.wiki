@@ -1,4 +1,5 @@
 * [[Home]]
+* [[Software requirements]]
 * [[Sample S. aureus data]]
 * [[Tutorial (easy)]]
 * [[Tutorial (medium)]]
