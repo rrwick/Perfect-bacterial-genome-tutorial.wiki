@@ -3,4 +3,5 @@
 * [[Tutorial (easy)]]
 * [[Tutorial (medium)]]
 * [[Tutorial (hard)]]
+* [[Pitfalls]]
 * [[R9.4.1 vs R10.4]]
