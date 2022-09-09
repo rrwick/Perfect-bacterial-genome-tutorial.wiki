@@ -1,6 +1,9 @@
 This page aims to generalise the tutorial to genomes other than the sample _S. aureus_ JKD6159 genome.
 
 
+
+## Perfectibility
+
 In order to get a _perfect_ bacterial genome assembly, you'll probably need two of these three things:
 1. A very simple genome: no big repeats, no high-copy-number repeats, no heterogeneity, etc (see [[Pitfalls]]).
 2. The input read sets are great: ONT reads are deep, long and accurate, and Illumina reads have nice even depth.
