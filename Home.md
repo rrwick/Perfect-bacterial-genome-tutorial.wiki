@@ -5,6 +5,6 @@
 Before you begin, check out the [[Software requirements]] page for advice on what tools you'll need and the [[Sample data]] page to get some _S. aureus_ reads to assemble.
 
 You can then proceed to the tutorial, choosing your difficulty level:
-* [[Tutorial - easy]]: this will take you step-by-step through the entire process of assembling the sample _S. aureus_ data. Exact commands are provided (so you shouldn't have to read the documentation for any of the software) and expected results are described after each step. Not  too much thinking or problem-solving is required.
-* [[Tutorial - medium]]: this will give you moderately-detailed instructions. Exact commands are not given, so you will probably need to consult software documentation. But tips and guidelines are given along the way to help you stay on track.
-* [[Tutorial - hard]]: this will only give brief and high-level instructions. There will be no tips, so you'll have to figure things out on your own!
+* [[Tutorial - easy]]. This will take you step-by-step through the entire process of assembling the sample _S. aureus_ data. Exact commands are provided (so you shouldn't have to read the documentation for any of the software) and expected results are described after each step. Not  too much thinking or problem-solving is required.
+* [[Tutorial - medium]]. This will give you moderately-detailed instructions. Exact commands are not given, so you will probably need to consult software documentation. But tips and guidelines are given along the way to help you stay on track.
+* [[Tutorial - hard]]. This will only give brief and high-level instructions. There will be no tips, so you'll have to figure things out on your own!
