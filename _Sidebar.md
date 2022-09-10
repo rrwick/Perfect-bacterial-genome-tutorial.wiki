@@ -2,8 +2,8 @@
 * [[Software requirements]]
 * [[Sample data]]
 * Tutorial:
-  * [[Easy]]
-  * [[Medium]]
+  * [[Easy|Tutorial (easy)]]
+  * [[Medium|Tutorial (medium)]]
   * [[Hard|Tutorial (hard)]]
 * Other info:
   * [[Generalisations]]
