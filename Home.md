@@ -2,7 +2,7 @@
 
 Starting with a good hybrid read set of both Illumina and Oxford Nanopore Technologies (ONT) reads, it is often possible to produce a perfect genome assembly with absolutely no errors. This tutorial will teach you how!
 
-Before you begin, check out the [[Software requirements]] page (for advice on what tools you'll need) and the [[Sample data]] page (where you can get some _S. aureus_ reads).
+Before you begin, check out the [[Requirements]] and [[Sample data]] pages to make sure that you have everything you need.
 
 You can then proceed to the tutorial, choosing your difficulty level:
 * [[EASY|Tutorial (easy)]]. This will take you step-by-step through the entire process of assembling the sample _S. aureus_ data. Exact commands are provided (so you shouldn't have to read the documentation for any of the software) and expected results are described after each step. Not too much thinking or problem-solving is required.
