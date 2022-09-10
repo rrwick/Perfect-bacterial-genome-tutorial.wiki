@@ -11,6 +11,14 @@ If you haven't already, get a hybrid Illumina+ONT read set to assemble. You can 
 
 ## ONT basecalling
 
+Your ONT reads are already in FASTQ format, then you can skip this step. If your ONT reads are in fast5/pod5 format, read on.
+
+For ONT basecalling, I recommend using the latest version of their production basecaller. At the time of writing, this is Guppy (available on the [ONT community site](https://community.nanoporetech.com)), though it may be replaced by [Dorado](https://github.com/nanoporetech/dorado) in the future. Use the basecalling model which matches your pore/chemistry, and choose the highest-accuracy option (probably called 'super' or 'sup'). Basecalling is computationally intensive and will require a computer with a big GPU.
+
+If your sequencing run used barcodes, Guppy can trim these as it basecalls. (`--trim_barcodes`). This also trims adapters sequences (which are outside barcodes).
+
+Depending on the settings used, Guppy may have produced multiple FASTQ files for your isolate. If so, combine these into a single FASTQ.
+
 
 
 
