@@ -4,7 +4,7 @@
 * Tutorial:
   * [[Easy]]
   * [[Medium]]
-  * [[Hard]]
+  * [[Hard|Tutorial (hard)]]
 * Other info:
   * [[Generalisations]]
   * [[Pitfalls]]
