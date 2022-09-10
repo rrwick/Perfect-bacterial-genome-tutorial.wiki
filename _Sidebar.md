@@ -6,7 +6,6 @@
   * [[Medium|Tutorial (medium)]]
   * [[Hard|Tutorial (hard)]]
 * Other info:
-  * [[Read set requirements]]
   * [[PacBio reads]]
   * [[Pitfalls]]
   * [[Comparing assemblies]]
