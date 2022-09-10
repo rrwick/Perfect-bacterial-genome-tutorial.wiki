@@ -20,4 +20,17 @@ What do I mean by 'good' and how good must your reads be? In order to get a _per
 
 ## Software
 
-Sometimes the hardest part of using the CLI is compiling/installing tools, so
+You'll need a lot of command-line tools installed to do this tutorial, and as every bioinformatician knows, installing software can often be the hardest part! Here's a list of what you'll need with some brief notes (I won't provide detailed installation instructions here – you'll need to consult each tool's page). A lot of these tools are available on [Bioconda](https://bioconda.github.io), which can make installation much easier.
+
+* [Trycycler](https://github.com/rrwick/Trycycler)
+* [minimap2](https://github.com/lh3/minimap2). Like all of Heng Li's amazing tools, this is easy to compile: just clone and make, and you'll get a single executable file.
+* Required long-read assemblers (my favourites):
+  * [Flye](https://github.com/fenderglass/Flye).
+  * [Raven](https://github.com/lbcb-sci/raven).
+  * [miniasm](https://github.com/lh3/miniasm) and [Minipolish](https://github.com/rrwick/Minipolish).
+* Additional long-read assemblers (optional):
+  * [Canu](https://github.com/marbl/canu). Makes good assemblies, but it's slow.
+  * [NECAT](https://github.com/xiaochuanle/NECAT). Makes good assemblies, but it's a pain to run.
+  * [NextDenovo](https://github.com/Nextomics/NextDenovo) and [NextPolish](https://github.com/Nextomics/NextPolish). Makes good assemblies, but it's a pain to run.
+  * [Redbean](https://github.com/ruanjue/wtdbg2). Very fast, but its assemblies can be sloppy.
+  * [Shasta](https://github.com/chanzuckerberg/shasta). Very fast, but its assemblies can be sloppy.
