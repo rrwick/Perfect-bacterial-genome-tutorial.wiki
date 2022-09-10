@@ -1,5 +1,5 @@
 * [[Home]]
-* [[Software requirements]]
+* [[Requirements]]
 * [[Sample data]]
 * Tutorial:
   * [[Easy|Tutorial (easy)]]
