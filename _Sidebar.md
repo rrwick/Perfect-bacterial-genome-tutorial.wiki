@@ -1,9 +1,12 @@
 * [[Home]]
 * [[Software requirements]]
 * [[Sample data]]
-* [[Tutorial (easy)]]
-* [[Tutorial (medium)]]
-* [[Tutorial (hard)]]
-* [[Generalisations]]
-* [[Pitfalls]]
-* [[R9.4.1 vs R10.4]]
+* Tutorial:
+  * [[Easy]]
+  * [[Medium]]
+  * [[Hard]]
+* Other info:
+  * [[Generalisations]]
+  * [[Pitfalls]]
+  * [[Comparing assemblies]]
+  * [[R9.4.1 vs R10.4]]
