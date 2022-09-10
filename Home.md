@@ -1,6 +1,6 @@
 <p align="center"><picture><source srcset="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/logo.png" alt="Logo" width="45%"></picture></p>
 
-Starting with a good hybrid read set of both Illumina and Oxford Nanopore Technologies (ONT) reads, it is often possible to produce a perfect genome assembly with absolutely no errors. This tutorial will teach you how!
+This tutorial is the companion to our paper: Assembling the perfect bacterial genome using Oxford Nanopore and Illumina sequencing (in progress – stay tuned!) It provides sample data and detailed instructions so you can try the paper's assembly method for yourself.
 
 Before you begin, check out the [[Requirements]] and [[Sample data]] pages to make sure that you have everything you need.
 
