@@ -1,12 +1,15 @@
 ## Skills
 
-This tutorial was written with the assumption that you have some Linux (or Unix or Mac) [CLI](https://en.wikipedia.org/wiki/Command-line_interface) skills. You should be able to navigate directories, run tools, use the pipe, etc.
+This tutorial was written with the assumption that you have basic Linux (or Unix or Mac) [CLI](https://en.wikipedia.org/wiki/Command-line_interface) skills: you should be able to navigate directories, run tools, use the pipe, etc. It also assumes familiarity with bioinformatics file formats like FASTA and FASTQ.
 
-If this makes sense to you:
+Here's a made-up one-liner to use as a test:
 ```bash
-cat full_file.tsv | grep "query" > filtered_file.tsv
+cat *.fasta | grep '>' | sort > header_lines
 ```
-Then you should be good to go!
+That command takes the contents of a bunch of FASTA files (`cat *.fasta`), filters for the header lines (`grep '>'`), alphabetises the results (`sort`) and puts them in a file called `header_lines`.
+
+Can you follow the logic and understand that command? If so, you should be good to go! However, if that command looks like an incomprehensible foreign language, then you might find this tutorial difficult.
+
 
 
 
