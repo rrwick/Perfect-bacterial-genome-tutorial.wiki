@@ -1,4 +1,6 @@
-The sample data for this tutorial is from the _S. aureus_ JKD6159 genome. Read more about this genome here:
+## _S. aureus_ JKD6159
+
+The sample data for this tutorial is from the _S. aureus_ JKD6159 genome. This genome contains a 2.8 Mbp chromosome and 21 kbp plasmid. Read more about it here:
 * [Complete Genome Sequence of _Staphylococcus aureus_ Strain JKD6159, a Unique Australian Clone of ST93-IV Community Methicillin-Resistant _Staphylococcus aureus_](https://journals.asm.org/doi/10.1128/JB.00878-10)
 * [Complete Bypass of Restriction Systems for Major _Staphylococcus aureus_ Lineages](https://journals.asm.org/doi/10.1128/mBio.00308-15)
 
@@ -7,7 +9,7 @@ The sample data for this tutorial is from the _S. aureus_ JKD6159 genome. Read m
 
 ## Figshare
 
-The sample data is hosted here on figshare:
+The sample data is hosted on figshare:
 [bridges.monash.edu/articles/dataset/S_aureus_JKD6159_sequencing_data/21007033](https://bridges.monash.edu/articles/dataset/S_aureus_JKD6159_sequencing_data/21007033)
 
 There you will find:
@@ -26,11 +28,14 @@ wget -O reads/S_aureus_JKD6159_Illumina_2.fastq.gz https://bridges.monash.edu/nd
 wget -O reads/S_aureus_JKD6159_ONT_R10.4_guppy_v6.1.7.fastq.gz https://bridges.monash.edu/ndownloader/files/37317376
 ```
 
-The [[hard tutorial|Tutorial (hard)]] is more flexible: you can use different long reads (e.g. ONT R9.4.1 or PacBio RSII) or raw long reads (and do the basecalling yourself) or even your own data from a different genome.
+The [[hard tutorial|Tutorial (hard)]] is more flexible: you can use different long reads (e.g. ONT R9.4.1 or PacBio RSII) or raw long reads (so you can do the basecalling yourself) or even your own data from a different genome.
 
 
 
 ## NCBI
+
+In case the figshare links aren't working, the sample data is also hosted here on figshare:
+
 
 The same files are also available on NCBI:
 * [Reference assembly](https://www.ncbi.nlm.nih.gov/assembly/GCA_000144955.2)
