@@ -4,14 +4,25 @@ Welcome to the **HARD** version of the tutorial. Here you will be given:
 
 And that's it – no hand holding here!
 
-If you haven't already, get a hybrid Illumina+ONT read set to assemble. You can use the [[sample data]] – either the R10.4 or R9.4.1 reads will work. Or you can use your own reads if they meet [[the requirements|Requirements]].
+
+
+
+## Required files
+
+If you haven't already, get a hybrid Illumina+ONT read set to assemble:
+* Paired-end Illumina reads in FASTQ format
+* ONT reads in either FASTQ format (basecalled) or fast5/pod5 format (raw)
+
+You can use the [[sample data]] – either the R10.4 or R9.4.1 reads will work. Or you can use your own reads if they meet [[the requirements|Requirements]].
+
+
 
 
 
 
 ## ONT basecalling
 
-Your ONT reads are already in FASTQ format, then you can skip this step. If your ONT reads are in fast5/pod5 format, read on.
+Your ONT reads are already in FASTQ format, you can skip this step. If your ONT reads are in fast5/pod5 format, read on.
 
 For ONT basecalling, I recommend using the latest version of their production basecaller. At the time of writing, this is Guppy (available on the [ONT community site](https://community.nanoporetech.com)), though it may be replaced by [Dorado](https://github.com/nanoporetech/dorado) in the future. Use the basecalling model which matches your pore/chemistry, and choose the highest-accuracy option (probably called 'super' or 'sup'). Basecalling is computationally intensive and will require a computer with a big GPU.
 
