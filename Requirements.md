@@ -25,6 +25,7 @@ What do I mean by 'good' and how good must your reads be? In order to get a _per
 
 You'll need a lot of command-line tools installed to do this tutorial, and as every bioinformatician knows, installing software can often be the hardest part! Here's a list of what you'll need, but I won't provide detailed installation instructions here – you'll need to consult each tool's documentation. A lot of these are available on [Bioconda](https://bioconda.github.io), which can make installation much easier.
 
+* Read alignment: [minimap2](https://github.com/lh3/minimap2) and [BWA](https://github.com/lh3/bwa)
 * Read QC: [Filtlong](https://github.com/rrwick/Filtlong) and [fastp](https://github.com/OpenGene/fastp)
 * Consensus long-read assembler: [Trycycler](https://github.com/rrwick/Trycycler).
   * Trycycler has a few other software requirements, see the [software requirements page](https://github.com/rrwick/Trycycler/wiki/Software-requirements) of its documentation.
@@ -33,3 +34,7 @@ You'll need a lot of command-line tools installed to do this tutorial, and as ev
 * Long-read polisher: [Medaka](https://github.com/nanoporetech/medaka)
 * Required short-read polishers: [Polypolish](https://github.com/rrwick/Polypolish), [POLCA](https://github.com/alekseyzimin/masurca) and [FMLRC2](https://github.com/HudsonAlpha/fmlrc2)
 * Optional short-read polishers: [ntEdit](https://github.com/bcgsc/ntEdit), [HyPo](https://github.com/kensung-lab/hypo) and [NextPolish](https://github.com/Nextomics/NextPolish)
+* Alignment visualisation: [IGV](https://software.broadinstitute.org/software/igv)
+* A text editor that can handle large (multi-megabyte) files:
+  * [Sublime Text](https://www.sublimetext.com) and [Atom](https://atom.io) are good choices if you want a GUI editor.
+  * Command-line editors like [Vim](https://www.vim.org) and [Emacs](https://www.gnu.org/software/emacs) are also appropriate.
