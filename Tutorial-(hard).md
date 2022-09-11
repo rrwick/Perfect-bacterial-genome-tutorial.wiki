@@ -4,7 +4,7 @@ Welcome to the **HARD** version of the tutorial. Here you will be given:
 
 And that's it – no hand holding here!
 
-If you haven't already, get a hybrid Illumina+ONT read set to assemble. You can use the [[sample data]], which comes with my version of perfect assembly (so you can check how well you did). Or you can use your own reads if they meet [[the requirements|Requirements]].
+If you haven't already, get a hybrid Illumina+ONT read set to assemble. You can use the [[sample data]] – either the R10.4 or R9.4.1 reads will work. Or you can use your own reads if they meet [[the requirements|Requirements]].
 
 
 
