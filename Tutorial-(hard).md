@@ -80,5 +80,28 @@ Polypolish is a very safe polisher, i.e. it's unlikely to introduce any errors d
 
 ## Other short-read polishing
 
-## Finalisation
+At this point your Trycycler+Medaka+Polypolish assembly may be perfect! However, since Polypolish is conservative, it may have left some errors, e.g. in regions of low Illumina depth. So you should now try other short-read polishing tools to see if they make any changes. I recommend [POLCA](https://github.com/alekseyzimin/masurca) (because it has a low chance of introduced errors) and [FMLRC2](https://github.com/HudsonAlpha/fmlrc2) (because it can sometimes fix errors other tools cannot). [ntEdit](https://github.com/bcgsc/ntEdit), [HyPo](https://github.com/kensung-lab/hypo) and [NextPolish](https://github.com/Nextomics/NextPolish) might also be worth a try, see the [Polypolish paper](https://doi.org/10.1371/journal.pcbi.1009802) for more details on these tools.
 
+However, do NOT assume any changes made in this step are necessarily improvements. Rather, interpret them as hypotheses. Each changed region of the genome should be manually examined in IGV so you can decide whether or not you believe it:
+* Use the `compare_assemblies.py` script (see [[Comparing assemblies]]) to find regions with differences.
+* Align both short and long reads to the assembly before and after changes were made.
+* View the alignments in IGV for each region. I find it helpful to have two simultaneous instances of IGV: one for the 'before' assembly and one for the 'after' assembly.
+* Sometimes one version of the assembly is clearly better/worse in both Illumina and ONT alignments.
+* Sometimes Illumina reads prefer one version of the assembly while ONT reads prefer the other. These are tough cases and may take some detective work! Is the region in a repeat? Is there genomic heterogeneity here? Is the difference in a homopolymer? Is difference in a methylation motif?
+
+
+
+
+## Final steps
+
+Hopefully you now have a perfect genome assembly. If you _really_ need to ensure its perfection, I'd encourage you to do the entire assembly process again, but with some differences, for example:
+* Different long read type (e.g. R9.4.1 instead of R10.4 – both are available in the sample data)
+* Different read QC thresholds
+* Different long-read assemblers in the Trycycler pipeline
+* Different short-read polishers
+
+If your second genome assembly is base-for-base identical to your first, that increases your confidence in its perfection.
+
+I would also recommend doing a short-read-only assembly with your Illumina reads. This gives a good comparison which can help you to spot errors:
+* Are there small plasmids in the short-read-only assembly that are missing from your hybrid assembly? If so, they may have been underrepresented in the ONT reads ([read more here](https://doi.org/10.1099/mgen.0.000631)).
+* Are there contigs in your hybrid assembly without corresponding sequence in the short-read-only assembly? If so, they might have come from ONT barcode leakage.
