@@ -48,7 +48,26 @@ At this point you should have post-QC Illumina reads (in two FASTQ files) and po
 
 ## Trycycler assembly
 
+In the Trycycler assembly step, you will be doing a long-read-only assembly, i.e. only using the ONT reads. The goal is a complete assembly free of any structural errors. Small-scale errors are okay (and probably inevitable) because they will be dealt with in subsequent polishing steps.
+
+I won't say much more about it here, because everything you need to know is in [the Trycycler documentation](https://github.com/rrwick/Trycycler/wiki).
+
+
+
+
 ## Medaka polishing
+
+Medaka polishing aims to fix as many remaining errors in your assembly using only ONT reads. Consult the [Medaka documentation](https://github.com/nanoporetech/medaka) for details, but also note that you can run Medaka on a per-replicon basis using Trycycler's partitioned reads ([read more here](https://github.com/rrwick/Trycycler/wiki/Polishing-after-Trycycler)).
+
+Medaka is pretty easy to run – the only key thing is matching its model to your pore/speed/basecaller. Some examples:
+* If you used a R9.4.1 flowcell and basecalled with Guppy v5 super, then use the `r941_min_sup_g507` model.
+* If you used a R10.4 flowcell and basecalled with Guppy v6 super, then use the `r104_e81_sup_g610` model.
+* If you used a R10.4.1 flowcell at 400 bps and basecalled with Guppy v6 super, then use the `r1041_e82_400bps_sup_g615` model.
+
+Note that you probably can't get an _exact_ match with your Guppy version, e.g. you might have used Guppy v6.2.1 but there is no `r104_e81_sup_g621` model, just `r104_e81_sup_g610`. That's okay, just pick the closest one available – if it's the same major version it's probably fine.
+
+
+
 
 ## Polypolish polishing
 
