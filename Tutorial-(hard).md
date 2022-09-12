@@ -71,6 +71,13 @@ Note that you probably can't get an _exact_ match with your Guppy version, e.g. 
 
 ## Polypolish polishing
 
+At this point your Trycycler+Medaka assembly is the best possible genome you can get using only ONT reads. If all went well, it should only contain small-scale errors (mostly single-bp substitutions and indels). Now you can use your Illumina reads to fix these.
+
+Polypolish is a very safe polisher, i.e. it's unlikely to introduce any errors during polishing, so you should use it first. Follow the instructions in [the Polypolish documentation](https://github.com/rrwick/Polypolish/wiki). Make sure to do the [insert-size filter](https://github.com/rrwick/Polypolish/wiki/Insert-size-filter) step, as this can help a little bit with errors in repeats.
+
+
+
+
 ## Other short-read polishing
 
 ## Finalisation
