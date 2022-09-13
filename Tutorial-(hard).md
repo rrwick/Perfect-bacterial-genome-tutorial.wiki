@@ -22,7 +22,7 @@ You can use the [[sample data]] – either the R10.4 or R9.4.1 reads will work. 
 
 ## ONT basecalling
 
-Your ONT reads are already in FASTQ format, you can skip this step. If your ONT reads are in fast5/pod5 format, read on.
+Your ONT reads are already in FASTQ format, you can skip this step. If your ONT reads are in fast5/pod5 format, read on. The goal of ONT basecalling is to translate the raw data (squiggle) reads to a more usable FASTQ format, minimising sequence errors.
 
 For ONT basecalling, I recommend using the latest version of their production basecaller. At the time of writing, this is Guppy (available on the [ONT community site](https://community.nanoporetech.com)), though it may be replaced by [Dorado](https://github.com/nanoporetech/dorado) in the future. Use the basecalling model which matches your pore/chemistry, and choose the highest-accuracy option (probably called 'super' or 'sup'). Basecalling is computationally intensive and will require a computer with a big GPU.
 
@@ -34,6 +34,8 @@ Depending on the settings used, Guppy may have produced multiple FASTQ files for
 
 
 ## Read QC
+
+The goal of read QC is to discard low-quality reads and/or trim off low-quality regions of reads. This will make them easier to use in later steps (assembly and polishing).
 
 Illumina read QC is pretty easy – just run [fastp](https://github.com/OpenGene/fastp) (or a similar tool) to remove adapters and trim off low-quality bases. Assuming nothing is wrong with your Illumina read set, this should only remove a small fraction of the bases, so you post-QC Illumina read set should be almost as big as your pre-QC Illumina read set.
 
@@ -48,7 +50,7 @@ At this point you should have post-QC Illumina reads (in two FASTQ files) and po
 
 ## Trycycler assembly
 
-In the Trycycler assembly step, you will be doing a long-read-only assembly, i.e. only using the ONT reads. The goal is a complete assembly free of any structural errors. Small-scale errors are okay (and probably inevitable) because they will be dealt with in subsequent polishing steps.
+In the Trycycler assembly step, you will be doing a long-read-only assembly, i.e. only using the ONT reads. The goal is to produce a complete assembly free of any structural errors. Small-scale errors are okay (and probably inevitable) because they will be dealt with in subsequent polishing steps.
 
 I won't say much more about it here, because everything you need to know is in [the Trycycler documentation](https://github.com/rrwick/Trycycler/wiki).
 
@@ -57,7 +59,7 @@ I won't say much more about it here, because everything you need to know is in [
 
 ## Medaka polishing
 
-Medaka polishing aims to fix as many remaining errors in your assembly using only ONT reads. Consult the [Medaka documentation](https://github.com/nanoporetech/medaka) for details, but also note that you can run Medaka on a per-replicon basis using Trycycler's partitioned reads ([read more here](https://github.com/rrwick/Trycycler/wiki/Polishing-after-Trycycler)).
+Medaka polishing aims to fix as many remaining errors in your assembly using only ONT reads. The goal is to produce the best possible ONT-only assembly.
 
 Medaka is pretty easy to run – the only key thing is matching its model to your pore/speed/basecaller. Some examples:
 * If you used a R9.4.1 flowcell and basecalled with Guppy v5 super, then use the `r941_min_sup_g507` model.
@@ -66,12 +68,14 @@ Medaka is pretty easy to run – the only key thing is matching its model to you
 
 Note that you probably can't get an _exact_ match with your Guppy version, e.g. you might have used Guppy v6.2.1 but there is no `r104_e81_sup_g621` model, just `r104_e81_sup_g610`. That's okay, just pick the closest one available – if it's the same major version it's probably fine.
 
+Consult the [Medaka documentation](https://github.com/nanoporetech/medaka) for more details, but note that you can run Medaka on a per-replicon basis using Trycycler's partitioned reads ([read more here](https://github.com/rrwick/Trycycler/wiki/Polishing-after-Trycycler)).
+
 
 
 
 ## Polypolish polishing
 
-At this point your Trycycler+Medaka assembly is the best possible genome you can get using only ONT reads. If all went well, it should only contain small-scale errors (mostly single-bp substitutions and indels). Now you can use your Illumina reads to fix these.
+At this point your Trycycler+Medaka assembly is the best possible genome you can get using only ONT reads. If all went well, it should only contain small-scale errors (mostly single-bp substitutions and indels). The goal of short-read polishing is to fix these small-scale errors using Illumina reads.
 
 Polypolish is a very safe polisher, i.e. it's unlikely to introduce any errors during polishing, so you should use it first. Follow the instructions in [the Polypolish documentation](https://github.com/rrwick/Polypolish/wiki). Make sure to do the [insert-size filter](https://github.com/rrwick/Polypolish/wiki/Insert-size-filter) step, as this can help a little bit with errors in repeats.
 
