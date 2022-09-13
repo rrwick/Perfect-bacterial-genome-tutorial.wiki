@@ -90,8 +90,6 @@ And it will produce results that look something like this:
   * `python3 -m pip install edlib mappy`
 * The two assemblies must be very similar: same number of contigs, same contig order, same strand and same starting position. This is to allow per-contig global alignment.
 * There are two alignment engines: edlib and mappy
-  * The default is [mappy](https://github.com/lh3/minimap2/tree/master/python), which does affine-gap alignment. However, if the two sequences diverge too much, it may fail to produce global alignments, in which case the script will prompt you to try edlib instead.
+  * The default is [mappy](https://github.com/lh3/minimap2/tree/master/python), which does affine-gap alignment. However, it's really a local aligner, so if two sequences diverge too much, it may fail to produce a global alignment, in which case the script will prompt you to try edlib instead.
   * The [edlib](https://github.com/Martinsos/edlib) engine does true global alignment, but without affine-gaps, so indel regions can look messier.
 * The output uses 1-based sequence coordinates. I.e. the first base of a 1000-bp contig is position 1 and the last base is position 1000.
-
-
