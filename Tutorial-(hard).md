@@ -50,7 +50,7 @@ At this point you should have post-QC Illumina reads (in two FASTQ files) and po
 
 ## Trycycler assembly
 
-In the Trycycler assembly step, you will be doing a long-read-only assembly, i.e. only using the ONT reads. The goal is to produce a complete assembly free of any structural errors. Small-scale errors are okay (and probably inevitable) because they will be dealt with in subsequent polishing steps.
+In the Trycycler assembly step, you will be doing a long-read-only assembly, i.e. only using the ONT reads. The goal is to produce a complete assembly free of any structural errors. Small-scale errors are okay (and probably inevitable) – they will be dealt with in subsequent polishing steps.
 
 I won't say much more about it here, because everything you need to know is in [the Trycycler documentation](https://github.com/rrwick/Trycycler/wiki).
 
