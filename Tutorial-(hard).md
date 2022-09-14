@@ -91,13 +91,7 @@ However, do NOT assume any changes made in this step are necessarily improvement
 
 ## Final steps
 
-Hopefully you now have a perfect genome assembly. If you _really_ need to ensure its perfection, I'd encourage you to do the entire assembly process again, but with some differences, for example:
-* Different long read type (e.g. R9.4.1 instead of R10.4 – both are available in the sample data)
-* Different read QC thresholds
-* Different long-read assemblers in the Trycycler pipeline
-* Different short-read polishers
-
-If your second genome assembly is base-for-base identical to your first, that increases your confidence in its perfection. If not, you should look closely at the regions where they differ and try to understand what's going on.
+Hopefully you now have a perfect genome assembly. If you _really_ need to ensure its perfection, I'd encourage you to do the entire assembly process again, but with different data/tools/choices. If your second genome assembly is base-for-base identical to your first, that increases your confidence in its perfection. If not, you should look closely at the regions where they differ and try to understand what's going on.
 
 I would also recommend doing a short-read-only assembly with your Illumina reads. This gives a good comparison which can help you to spot errors:
 * Are there small plasmids in the short-read-only assembly that are missing from your hybrid assembly? If so, they may have been underrepresented in the ONT reads ([read more here](https://doi.org/10.1099/mgen.0.000631)).
