@@ -117,18 +117,69 @@ rm -r read_subsets
 
 Run `trycycler cluster` to cluster contigs from these assemblies.
 ```bash
-trycycler cluster --assemblies assemblies/*.fasta --reads reads.fastq --out_dir trycycler
+trycycler cluster --assemblies assemblies/*.fasta --reads reads_qc/ont.fastq --out_dir trycycler
 ```
 
-You'll now need to decide which clusters represent genuine replicons (and should be kept) and which are erroneous (and should be discarded). This is a key point of human judgement in the Trycycler pipeline.
+You'll now need to decide which clusters represent genuine replicons (and should be kept) and which are erroneous (and should be discarded). This is a key point of human judgement in the Trycycler pipeline. Here's what my output looked like:
+```
+trycycler/cluster_001/1_contigs:
+  trycycler/cluster_001/1_contigs/A_contig_1.fasta:   2,837,384 bp,  584.1x
+  trycycler/cluster_001/1_contigs/B_utg000001c.fasta: 2,818,669 bp,  592.4x
+  trycycler/cluster_001/1_contigs/C_Utg528.fasta:     2,818,375 bp,  585.7x
+  trycycler/cluster_001/1_contigs/D_contig_1.fasta:   2,852,481 bp,  582.4x
+  trycycler/cluster_001/1_contigs/E_utg000001c.fasta: 2,818,138 bp,  595.4x
+  trycycler/cluster_001/1_contigs/F_Utg518.fasta:     2,818,138 bp,  595.3x
+  trycycler/cluster_001/1_contigs/G_contig_2.fasta:   2,775,541 bp,  581.5x
+  trycycler/cluster_001/1_contigs/H_utg000001c.fasta: 2,818,010 bp,  595.3x
+  trycycler/cluster_001/1_contigs/I_Utg458.fasta:     2,816,674 bp,  595.4x
+  trycycler/cluster_001/1_contigs/J_contig_2.fasta:   2,818,676 bp,  595.4x
+  trycycler/cluster_001/1_contigs/K_utg000001l.fasta: 2,749,101 bp,  596.2x
+  trycycler/cluster_001/1_contigs/L_Utg486.fasta:     2,818,064 bp,  595.2x
 
+trycycler/cluster_002/1_contigs:
+  trycycler/cluster_002/1_contigs/A_contig_3.fasta:      20,730 bp, 1016.0x
+  trycycler/cluster_002/1_contigs/B_utg000003c.fasta:    20,730 bp, 1004.9x
+  trycycler/cluster_002/1_contigs/C_Utg526.fasta:        20,726 bp, 1004.7x
+  trycycler/cluster_002/1_contigs/D_contig_3.fasta:      20,730 bp,  993.7x
+  trycycler/cluster_002/1_contigs/E_utg000002c.fasta:    20,729 bp, 1014.0x
+  trycycler/cluster_002/1_contigs/F_Utg516.fasta:        20,723 bp, 1010.9x
+  trycycler/cluster_002/1_contigs/G_contig_1.fasta:      20,730 bp, 1021.0x
+  trycycler/cluster_002/1_contigs/H_utg000002c.fasta:    20,730 bp, 1005.2x
+  trycycler/cluster_002/1_contigs/I_Utg460.fasta:        20,725 bp, 1010.0x
+  trycycler/cluster_002/1_contigs/J_contig_1.fasta:      41,461 bp,  590.4x
+  trycycler/cluster_002/1_contigs/K_utg000002c.fasta:    20,734 bp, 1010.8x
+  trycycler/cluster_002/1_contigs/L_Utg484.fasta:        20,729 bp,  993.4x
 
-Hint: the _S. aureus_ JKD6159 genome has one chromosome, one 21 kbp plasmid and a phage sequence that appears in both circular and integrated in the chromosome. You can discard or keep the phage cluster, but note that my reference assembly for this genome does _not_ include a separate contig for the phage (i.e. it only contains the integrated version).
+trycycler/cluster_003/1_contigs:
+  trycycler/cluster_003/1_contigs/A_contig_2.fasta:      43,144 bp,  548.9x
+  trycycler/cluster_003/1_contigs/B_utg000002c.fasta:    42,633 bp,  192.2x
+  trycycler/cluster_003/1_contigs/C_Utg530.fasta:        59,405 bp,  543.4x
+  trycycler/cluster_003/1_contigs/D_contig_2.fasta:      43,144 bp,  461.0x
+  trycycler/cluster_003/1_contigs/G_contig_3.fasta:      43,141 bp, 1341.3x
+```
+Yours might not be identical, but it should be similar. Clusters 1 and 2 are the chromosome and plasmid, and they look to be legit clusters. Viewing the `contigs.newick` file in [FigTree](http://tree.bio.ed.ac.uk/software/figtree) reveals them to be nice tight clusters. Cluster 3 is a bit different: it only showed up in 5 out of the 12 assemblies, and its position in `contigs.newick` shows that it has some common sequence with cluster 1. This genome has a phage sequence which exists in two forms, integrated into the chromosome and circular, and cluster 3 is the circular form. For simplicity, we will exclude this cluster by renaming its directory.
+```bash
+mv trycycler/cluster_003 trycycler/bad_cluster_003
+```
+
 
 
 ### Trycycler step 4: reconciling clusters
 
-Running `trycycler reconcile` on each cluster. This step usually requires human judgement and interaction. Some contigs may not circularise and will need to be repaired or discarded. Small contigs might have duplicated sequence (e.g. the 21 kbp plasmid assembled into a 42 kbp contig) and will need to be trimmed. Some contigs may have large errors that result in poor alignment with other contigs. This is the hardest part of Trycycler assembly – it gets easier after this!
+We now run `trycycler reconcile` on each cluster. Let's start with cluster 1.
+```bash
+trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_001
+```
+
+
+
+
+Now let's reconcile cluster 2:
+```bash
+trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_002
+```
+
+ This step usually requires human judgement and interaction. Some contigs may not circularise and will need to be repaired or discarded. Small contigs might have duplicated sequence (e.g. the 21 kbp plasmid assembled into a 42 kbp contig) and will need to be trimmed. Some contigs may have large errors that result in poor alignment with other contigs. This is the hardest part of Trycycler assembly – it gets easier after this!
 
 
 ### Trycycler step 5: multiple sequence alignment
