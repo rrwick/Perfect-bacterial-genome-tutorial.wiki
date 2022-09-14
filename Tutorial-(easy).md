@@ -77,8 +77,10 @@ Trycycler is multi-step process, and you'll find lots of details in [the Trycycl
 
 Run `trycycler subsample` to produce a group of semi-independent read subsets.
 ```bash
-trycycler subsample --reads reads_qc/ont.fastq --out_dir read_subsets
+trycycler subsample --reads reads_qc/ont.fastq --out_dir read_subsets --genome_size 2.8m
 ```
+Providing the genome size is optional but makes the command run faster.
+
 After this finishes, you should have 12 FASTQ files in the `read_subsets` directory.
 
 
