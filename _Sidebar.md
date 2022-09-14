@@ -7,5 +7,4 @@
   * [[Hard|Tutorial (hard)]]
 * Other info:
   * [[Comparing assemblies]]
-  * [[R9.4.1 vs R10.4]]
   * [[FAQ and miscellaneous tips]]
