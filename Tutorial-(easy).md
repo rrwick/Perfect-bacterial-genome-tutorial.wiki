@@ -25,3 +25,19 @@ reads/S_aureus_JKD6159_Illumina_1.fastq.gz
 reads/S_aureus_JKD6159_Illumina_2.fastq.gz
 reads/S_aureus_JKD6159_ONT_R10.4_guppy_v6.1.7.fastq.gz
 ```
+
+
+
+## Read QC
+
+The goal of read QC is to discard low-quality reads and/or trim off low-quality regions of reads. This will make them easier to use in later steps (assembly and polishing).
+
+For Illumina read QC, use [fastp](https://github.com/OpenGene/fastp) to remove adapters and trim off low-quality bases. Its default settings work well, so you just need to give it input and output files:
+```bash
+fastp --in1 reads/S_aureus_JKD6159_Illumina_1.fastq.gz --in2 reads/S_aureus_JKD6159_Illumina_2.fastq.gz --out1 reads/illumina_qc_1.fastq.gz --out2 reads/illumina_qc_2.fastq.gz --unpaired1 reads/illumina_qc_u.fastq.gz --unpaired2 reads/illumina_qc_u.fastq.gz
+```
+Note that some paired-end reads become orphaned during QC, i.e. their corresponding read is discard so they are no longer part of a pair. This shouldn't be very many of these, so I like to save the orphaned reads into a file (`illumina_qc_u.fastq.gz`), confirm that it's a small proportion of the reads, then discard them:
+```bash
+rm reads/illumina_qc_u.fastq.gz
+```
+
