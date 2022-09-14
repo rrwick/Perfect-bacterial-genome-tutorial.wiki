@@ -22,12 +22,12 @@ If you haven't already, download the [[sample data]] hybrid Illumina+ONT read se
 You can also grab my reference assembly (`S_aureus_JKD6159.fasta`) to check your finished work.
 
 Here are commands to download the files:
-```
+```bash
 mkdir reads reference
-wget -O reference/S_aureus_JKD6159.fasta https://bridges.monash.edu/ndownloader/files/37312027
-wget -O reads/S_aureus_JKD6159_Illumina_1.fastq.gz https://bridges.monash.edu/ndownloader/files/37312789
-wget -O reads/S_aureus_JKD6159_Illumina_2.fastq.gz https://bridges.monash.edu/ndownloader/files/37312840
-wget -O reads/S_aureus_JKD6159_ONT_R10.4_guppy_v6.1.7.fastq.gz https://bridges.monash.edu/ndownloader/files/37317376
+wget --no-check-certificate -O reference/S_aureus_JKD6159.fasta https://bridges.monash.edu/ndownloader/files/37312027
+wget --no-check-certificate -O reads/S_aureus_JKD6159_Illumina_1.fastq.gz https://bridges.monash.edu/ndownloader/files/37312789
+wget --no-check-certificate -O reads/S_aureus_JKD6159_Illumina_2.fastq.gz https://bridges.monash.edu/ndownloader/files/37312840
+wget --no-check-certificate -O reads/S_aureus_JKD6159_ONT_R10.4_guppy_v6.1.7.fastq.gz https://bridges.monash.edu/ndownloader/files/37317376
 ```
 
 
