@@ -41,7 +41,7 @@ For Illumina read QC, use [fastp](https://github.com/OpenGene/fastp) to remove a
 mkdir reads_qc
 fastp --in1 reads/S_aureus_JKD6159_Illumina_1.fastq.gz --in2 reads/S_aureus_JKD6159_Illumina_2.fastq.gz --out1 reads_qc/illumina_1.fastq.gz --out2 reads_qc/illumina_2.fastq.gz --unpaired1 reads_qc/illumina_u.fastq.gz --unpaired2 reads_qc/illumina_u.fastq.gz
 ```
-Note that some paired-end reads become orphaned during QC, i.e. their corresponding read is discard so they are no longer part of a pair. This shouldn't be very many of these, so I like to save the orphaned reads into a file (`illumina_u.fastq.gz`), confirm that it's a small proportion of the reads, then discard them:
+Note that some paired-end reads become orphaned during QC, i.e. their corresponding read is discard so they are no longer part of a pair. This shouldn't be very many of these, so I like to save the orphaned reads into a file (`illumina_u.fastq.gz`), confirm that it only contains a small proportion of the reads, then discard it:
 ```bash
 rm reads_qc/illumina_u.fastq.gz
 ```
