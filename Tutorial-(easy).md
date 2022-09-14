@@ -62,7 +62,7 @@ At this point you should have the following post-QC Illumina and ONT reads ready
 ```
 reads_qc/illumina_1.fastq.gz
 reads_qc/illumina_2.fastq.gz
-reads_qc/ont.fastq.gz
+reads_qc/ont.fastq
 ```
 
 
@@ -77,12 +77,35 @@ Trycycler is multi-step process, and you'll find lots of details in [the Trycycl
 
 Running `trycycler subsample` to produce a group of semi-independent read subsets.
 
+```bash
+trycycler subsample --reads reads_qc/ont.fastq --out_dir read_subsets
+```
 
 
 ### Trycycler step 2: assembly
 
 Making an assembly from each subset. It helps to use a variety of assemblers, e.g. [Flye](https://github.com/fenderglass/Flye), [Raven](https://github.com/lbcb-sci/raven) and [miniasm](https://github.com/lh3/miniasm)/[Minipolish](https://github.com/rrwick/Minipolish).
 
+```bash
+threads=16  # change as appropriate for your system
+mkdir assemblies
+
+flye --nano-hq read_subsets/sample_01.fastq --threads "$threads" --out-dir assembly_01 && cp assembly_01/assembly.fasta assemblies/assembly_01.fasta && rm -r assembly_01
+miniasm_and_minipolish.sh read_subsets/sample_02.fastq "$threads" > assembly_02.gfa && any2fasta assembly_02.gfa > assemblies/assembly_02.fasta && rm assembly_02.gfa
+raven --threads "$threads" read_subsets/sample_03.fastq > assemblies/assembly_03.fasta && rm raven.cereal
+
+flye --nano-hq read_subsets/sample_04.fastq --threads "$threads" --out-dir assembly_04 && cp assembly_04/assembly.fasta assemblies/assembly_04.fasta && rm -r assembly_04
+miniasm_and_minipolish.sh read_subsets/sample_05.fastq "$threads" > assembly_05.gfa && any2fasta assembly_05.gfa > assemblies/assembly_05.fasta && rm assembly_05.gfa
+raven --threads "$threads" read_subsets/sample_06.fastq > assemblies/assembly_06.fasta && rm raven.cereal
+
+flye --nano-hq read_subsets/sample_07.fastq --threads "$threads" --out-dir assembly_07 && cp assembly_07/assembly.fasta assemblies/assembly_07.fasta && rm -r assembly_07
+miniasm_and_minipolish.sh read_subsets/sample_08.fastq "$threads" > assembly_08.gfa && any2fasta assembly_08.gfa > assemblies/assembly_08.fasta && rm assembly_08.gfa
+raven --threads "$threads" read_subsets/sample_09.fastq > assemblies/assembly_09.fasta && rm raven.cereal
+
+flye --nano-raw read_subsets/sample_10.fastq --threads "$threads" --out-dir assembly_10 && cp assembly_10/assembly.fasta assemblies/assembly_10.fasta && rm -r assembly_10
+miniasm_and_minipolish.sh read_subsets/sample_11.fastq "$threads" > assembly_11.gfa && any2fasta assembly_11.gfa > assemblies/assembly_11.fasta && rm assembly_11.gfa
+raven --threads "$threads" read_subsets/sample_12.fastq > assemblies/assembly_12.fasta && rm raven.cereal
+```
 
 ### Trycycler step 3: clustering contigs
 
