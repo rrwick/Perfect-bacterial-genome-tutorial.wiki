@@ -166,7 +166,9 @@ mv trycycler/cluster_003 trycycler/bad_cluster_003
 
 ### Trycycler step 4: reconciling clusters
 
-We now run `trycycler reconcile` on each cluster. Let's start with cluster 1.
+We now run `trycycler reconcile` on each cluster. This step usually requires human judgement and interaction. Some contigs may not circularise and will need to be repaired or discarded. This is the hardest part of Trycycler assembly – it gets easier after this!
+
+Let's start with cluster 1.
 ```bash
 trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_001
 ```
@@ -179,15 +181,22 @@ I.e. `K_utg000001l` was missing too much sequence to be circularised. Let's excl
 mv trycycler/cluster_001/1_contigs/K_utg000001l.fasta trycycler/cluster_001/1_contigs/K_utg000001l.fasta.bad
 trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_001
 ```
-
-
+My second attempt result in this error:
+```
+Error: some pairwise indels are greater than the maximum allowed value of 1000. Please remove offending sequences or raise the --max_indel_size threshold and try again.
+```
+In this case, `G_contig_2` aligned poorly to other contigs, indicating that it has some big errors. I'll exclude this one and try once more.
+```bash
+mv trycycler/cluster_001/1_contigs/G_contig_2.fasta trycycler/cluster_001/1_contigs/G_contig_2.fasta.bad
+trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_001
+```
+This time the command completed without error, so we're done reconciling cluster 1!
 
 Now let's reconcile cluster 2.
 ```bash
 trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_002
 ```
 
- This step usually requires human judgement and interaction. Some contigs may not circularise and will need to be repaired or discarded. Small contigs might have duplicated sequence (e.g. the 21 kbp plasmid assembled into a 42 kbp contig) and will need to be trimmed. Some contigs may have large errors that result in poor alignment with other contigs. This is the hardest part of Trycycler assembly – it gets easier after this!
 
 
 ### Trycycler step 5: multiple sequence alignment
