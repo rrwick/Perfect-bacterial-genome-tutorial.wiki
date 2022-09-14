@@ -58,9 +58,55 @@ rm reads_qc/ont_6k.fastq
 ```
 After these QC steps, you should be left with an ONT read set with a much better N50 (15 kbp) but still plenty of depth (1.8 Gbp).
 
-At this point you should have the following post-QC Illumina and ONT reads:
+At this point you should have the following post-QC Illumina and ONT reads ready to be assembled:
 ```
 reads_qc/illumina_1.fastq.gz
 reads_qc/illumina_2.fastq.gz
 reads_qc/ont.fastq.gz
 ```
+
+
+## Trycycler assembly
+
+In the Trycycler assembly step, you will be doing a long-read-only assembly, i.e. only using the ONT reads. The goal is to produce a complete assembly free of any structural errors. Small-scale errors are okay (and probably inevitable) – they will be dealt with in subsequent polishing steps.
+
+Trycycler is multi-step process, and you'll find lots of details in [the Trycycler documentation](https://github.com/rrwick/Trycycler/wiki). There are a few steps along the way which require human judgement and intervention. I'll describe the exact commands I needed to run here, but your results might look slightly different (e.g. if you used different versions of the assemblers).
+
+
+### Trycycler step 1: subsampling reads
+
+Running `trycycler subsample` to produce a group of semi-independent read subsets.
+
+
+
+### Trycycler step 2: assembly
+
+Making an assembly from each subset. It helps to use a variety of assemblers, e.g. [Flye](https://github.com/fenderglass/Flye), [Raven](https://github.com/lbcb-sci/raven) and [miniasm](https://github.com/lh3/miniasm)/[Minipolish](https://github.com/rrwick/Minipolish).
+
+
+### Trycycler step 3: clustering contigs
+
+Running `trycycler cluster` to cluster contigs from these assemblies. You'll then need to decide which clusters represent genuine replicons (and should be kept) and which are erroneous (and should be discarded). This is a key point of human judgement in the Trycycler pipeline. Hint: the _S. aureus_ JKD6159 genome has one chromosome, one 21 kbp plasmid and a phage sequence that appears in both circular and integrated in the chromosome. You can discard or keep the phage cluster, but note that my reference assembly for this genome does _not_ include a separate contig for the phage (i.e. it only contains the integrated version).
+
+
+### Trycycler step 4: reconciling clusters
+
+Running `trycycler reconcile` on each cluster. This step usually requires human judgement and interaction. Some contigs may not circularise and will need to be repaired or discarded. Small contigs might have duplicated sequence (e.g. the 21 kbp plasmid assembled into a 42 kbp contig) and will need to be trimmed. Some contigs may have large errors that result in poor alignment with other contigs. This is the hardest part of Trycycler assembly – it gets easier after this!
+
+
+### Trycycler step 5: multiple sequence alignment
+
+Running `trycycler msa` on each cluster to generate a multiple sequence alignment.
+
+
+### Trycycler step 6: read partitioning
+
+Running `trycycler partition` to assign each read to a cluster.
+
+
+### Trycycler step 7: consensus generation
+
+Running `trycycler consensus` to generate a consensus sequence for each cluster.
+
+When you are finished, you should have a `7_final_consensus.fasta` file for each of your clusters.
+
