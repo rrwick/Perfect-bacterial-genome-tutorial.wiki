@@ -100,6 +100,12 @@ Hopefully you now have a perfect genome assembly. If you _really_ need to ensure
 
 If your second genome assembly is base-for-base identical to your first, that increases your confidence in its perfection. If not, you should look closely at the regions where they differ and try to understand what's going on.
 
-I would also recommend doing a short-read-only assembly with your Illumina reads. This gives a good comparison which can help you to spot errors:
+I would also recommend doing a short-read-only assembly with your Illumina reads. This can help you to find missing replicons or spurious contigs. For example:
 * Are there small plasmids in the short-read-only assembly that are missing from your hybrid assembly? If so, they may have been underrepresented in the ONT reads ([read more here](https://doi.org/10.1099/mgen.0.000631)).
 * Are there contigs in your hybrid assembly without corresponding sequence in the short-read-only assembly? If so, they might have come from ONT barcode leakage.
+
+
+
+## Check your work
+
+You can now compare your assembly to mine (the reference assembly on the [[sample data]] page) to see if there are any differences. The `compare_assemblies.py` script will be useful here, but note that it requires contigs to have the same strand and starting position, so you might need to 'rotate' some of your sequences before running it.
