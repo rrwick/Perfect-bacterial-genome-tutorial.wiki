@@ -50,7 +50,7 @@ filtlong --min_length 6000 reads/S_aureus_JKD6159_ONT_R10.4_guppy_v6.1.7.fastq.g
 You can then run Filtlong again to throw out the worst 10% of reads:
 ```bash
 filtlong --keep_percent 90 reads_qc/ont_6k.fastq > reads_qc/ont.fastq
-reads_qc/ont_6k.fastq
+rm reads_qc/ont_6k.fastq
 ```
 After these QC steps, you should be left with an ONT read set with a much better N50 (15 kbp) but still plenty of depth (1.8 Gbp).
 
