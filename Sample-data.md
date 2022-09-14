@@ -22,10 +22,10 @@ There you will find:
 The [[easy|Tutorial (easy)]] and [[medium|Tutorial (medium)]] tutorials assume you have the reference assembly and Illumina and ONT R10.4 reads in FASTQ format. Here are commands to download these files:
 ```bash
 mkdir reads reference
-wget -O reference/S_aureus_JKD6159.fasta https://bridges.monash.edu/ndownloader/files/37312027
-wget -O reads/S_aureus_JKD6159_Illumina_1.fastq.gz https://bridges.monash.edu/ndownloader/files/37312789
-wget -O reads/S_aureus_JKD6159_Illumina_2.fastq.gz https://bridges.monash.edu/ndownloader/files/37312840
-wget -O reads/S_aureus_JKD6159_ONT_R10.4_guppy_v6.1.7.fastq.gz https://bridges.monash.edu/ndownloader/files/37317376
+wget --no-check-certificate -O reference/S_aureus_JKD6159.fasta https://bridges.monash.edu/ndownloader/files/37312027
+wget --no-check-certificate -O reads/S_aureus_JKD6159_Illumina_1.fastq.gz https://bridges.monash.edu/ndownloader/files/37312789
+wget --no-check-certificate -O reads/S_aureus_JKD6159_Illumina_2.fastq.gz https://bridges.monash.edu/ndownloader/files/37312840
+wget --no-check-certificate -O reads/S_aureus_JKD6159_ONT_R10.4_guppy_v6.1.7.fastq.gz https://bridges.monash.edu/ndownloader/files/37317376
 ```
 
 The [[hard tutorial|Tutorial (hard)]] is more flexible: you can use different long reads (e.g. ONT R9.4.1 or PacBio RSII) or raw long reads (so you can do the basecalling yourself) or even your own data from a different genome.
