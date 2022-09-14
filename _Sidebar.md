@@ -8,4 +8,4 @@
 * Other info:
   * [[Comparing assemblies]]
   * [[R9.4.1 vs R10.4]]
-  * [[PacBio reads]]
+  * [[FAQ and miscellaneous tips]]
