@@ -34,10 +34,29 @@ The goal of read QC is to discard low-quality reads and/or trim off low-quality 
 
 For Illumina read QC, use [fastp](https://github.com/OpenGene/fastp) to remove adapters and trim off low-quality bases. Its default settings work well, so you just need to give it input and output files:
 ```bash
-fastp --in1 reads/S_aureus_JKD6159_Illumina_1.fastq.gz --in2 reads/S_aureus_JKD6159_Illumina_2.fastq.gz --out1 reads/illumina_qc_1.fastq.gz --out2 reads/illumina_qc_2.fastq.gz --unpaired1 reads/illumina_qc_u.fastq.gz --unpaired2 reads/illumina_qc_u.fastq.gz
+mkdir reads_qc
+fastp --in1 reads/S_aureus_JKD6159_Illumina_1.fastq.gz --in2 reads/S_aureus_JKD6159_Illumina_2.fastq.gz --out1 reads_qc/illumina_1.fastq.gz --out2 reads_qc/illumina_2.fastq.gz --unpaired1 reads_qc/illumina_u.fastq.gz --unpaired2 reads_qc/illumina_u.fastq.gz
 ```
-Note that some paired-end reads become orphaned during QC, i.e. their corresponding read is discard so they are no longer part of a pair. This shouldn't be very many of these, so I like to save the orphaned reads into a file (`illumina_qc_u.fastq.gz`), confirm that it's a small proportion of the reads, then discard them:
+Note that some paired-end reads become orphaned during QC, i.e. their corresponding read is discard so they are no longer part of a pair. This shouldn't be very many of these, so I like to save the orphaned reads into a file (`illumina_u.fastq.gz`), confirm that it's a small proportion of the reads, then discard them:
 ```bash
-rm reads/illumina_qc_u.fastq.gz
+rm reads_qc/illumina_u.fastq.gz
 ```
 
+This ONT read set has a poor N50 (4.2 kbp). Throwing out shorter reads will improve the N50 at the cost of depth, but since this read set is so deep (5.6 Gbp), that trade-off is worth it. Run [Filtlong](https://github.com/rrwick/Filtlong) to discard reads less than 6 kbp in length:
+```bash
+filtlong --min_length 6000 reads/S_aureus_JKD6159_ONT_R10.4_guppy_v6.1.7.fastq.gz > reads_qc/ont_6k.fastq
+```
+
+You can then run Filtlong again to throw out the worst 10% of reads:
+```bash
+filtlong --keep_percent 90 reads_qc/ont_6k.fastq > reads_qc/ont.fastq
+reads_qc/ont_6k.fastq
+```
+After these QC steps, you should be left with an ONT read set with a much better N50 (15 kbp) but still plenty of depth (1.8 Gbp).
+
+At this point you should have the following post-QC Illumina and ONT reads:
+```
+reads_qc/illumina_1.fastq.gz
+reads_qc/illumina_2.fastq.gz
+reads_qc/ont.fastq.gz
+```
