@@ -38,7 +38,7 @@ In the Trycycler assembly step, you will be doing a long-read-only assembly, i.e
 Trycycler is multi-step process, and you'll find lots of details in [the Trycycler documentation](https://github.com/rrwick/Trycycler/wiki). Briefly, the steps are:
 1. Running `trycycler subsample` to produce a group of semi-independent read subsets.
 2. Making an assembly from each subset. It helps to use a variety of assemblers, e.g. [Flye](https://github.com/fenderglass/Flye), [Raven](https://github.com/lbcb-sci/raven) and [miniasm](https://github.com/lh3/miniasm)/[Minipolish](https://github.com/rrwick/Minipolish).
-3. Running `trycycler cluster` to cluster contigs from these assemblies. You'll then need to decide which clusters represent genuine replicons (and should be kept) and which are erroneous (and should be discarded). This is a key point of human judgement in the Trycycler pipeline. Hint: the _S. aureus_ JKD6159 genome has one chromosome, one 21 kbp plasmid and a phage sequence that appears in both circular and integrated in the chromosome.
+3. Running `trycycler cluster` to cluster contigs from these assemblies. You'll then need to decide which clusters represent genuine replicons (and should be kept) and which are erroneous (and should be discarded). This is a key point of human judgement in the Trycycler pipeline. Hint: the _S. aureus_ JKD6159 genome has one chromosome, one 21 kbp plasmid and a phage sequence that appears in both circular and integrated in the chromosome. You can discard or keep the phage cluster, but note that my reference assembly for this genome does _not_ include a separate contig for the phage (i.e. it only contains the integrated version).
 4. Running `trycycler reconcile` on each cluster. This step usually requires human judgement and interaction. Some contigs may not circularise and will need to be repaired or discarded. Small contigs might have duplicated sequence (e.g. the 21 kbp plasmid assembled into a 42 kbp contig) and will need to be trimmed. Some contigs may have large errors that result in poor alignment with other contigs. This is the hardest part of Trycycler assembly – it gets easier after this!
 5. Running `trycycler msa` on each cluster to generate a multiple sequence alignment.
 6. Running `trycycler partition` to assign each read to a cluster.
@@ -51,12 +51,27 @@ When you are finished, you should have a `7_final_consensus.fasta` file for each
 
 ## Medaka polishing
 
-Medaka polishing aims to fix as many remaining errors in your assembly using only ONT reads. The goal is to produce the best possible ONT-only assembly.
+[Medaka](https://github.com/nanoporetech/medaka) polishing aims to fix as many remaining errors in your assembly using only ONT reads. The goal is to produce the best possible ONT-only assembly.
 
 Medaka is pretty easy to run – the only key thing is matching its model to your pore/speed/basecaller. For this dataset, the `r104_e81_sup_g610` model is the best match.
 
+Since Trycycler partitions reads for each cluster, you can run Medaka on a per-replicon basis using Trycycler's partitioned reads ([read more here](https://github.com/rrwick/Trycycler/wiki/Polishing-after-Trycycler)).
+
+When you are finished, you should have an `8_medaka.fasta` file for each of your clusters. You can now merge these together to form a single FASTA file for your ONT-only _S. aureus_ JKD6159 assembly.
 
 
+
+
+## Polypolish polishing
+
+At this point your Trycycler+Medaka assembly is the best possible genome you can get using only ONT reads. If all went well, it should only contain small-scale errors (mostly single-bp substitutions and indels). The goal of short-read polishing is to fix these small-scale errors using Illumina reads.
+
+Polypolish is a very safe polisher, i.e. it's unlikely to introduce any errors during polishing, so you should use it first. Follow the instructions in [the Polypolish documentation](https://github.com/rrwick/Polypolish/wiki). Briefly, the steps are:
+1. Aligning your Illumina reads to your assembly using the all-alignments-per-read option. This is done separately for the `_1` and `_2` files.
+2. Running Polypolish's [insert size filter](https://github.com/rrwick/Polypolish/wiki/Insert-size-filter) to exclude alignments with incongruous insert sizes.
+3. Running Polypolish with the filtered alignments.
+
+When you are finished, you should have a FASTA file for your Trycycler+Medaka+Polypolish assembly. It's a good idea to run the `compare_assemblies.py` script ([read more here](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/Comparing-assemblies)) to compare this against your Trycycler+Medaka assembly, i.e. to see exactly what changes Polypolish made. The expectation is that Polypolish's changes are small (mostly single-bp) and sparsely distributed across the genome. If you see large changes or clusters of changes, that's a red flag that something odd could be happening at that part of the genome.
 
 
 
