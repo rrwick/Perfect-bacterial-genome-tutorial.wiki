@@ -24,9 +24,39 @@ The goal of read QC is to discard low-quality reads and/or trim off low-quality 
 
 For Illumina read QC, use [fastp](https://github.com/OpenGene/fastp) to remove adapters and trim off low-quality bases. Its default settings work well, so you just need to give it input and output files. Note that some paired-end reads become orphaned during QC, i.e. their corresponding read is discard so they are no longer part of a pair. This shouldn't be very many of these, so I like to save the orphaned reads into a file, confirm that it's a small proportion of the reads, then discard them.
 
-This ONT read set has a poor N50 (4.2 kbp). Throwing out shorter reads will improve the N50 at the cost of depth, but since this read set is so deep (5.6 Gbp), that trade-off is worth it. Run [Filtlong](https://github.com/rrwick/Filtlong) with `--min_length 6000` to discard reads less than 6 kbp in length. You can then run Filtlong again with `--keep_percent 90` to throw out the worst 10% of reads. After these QC steps, you should be left with an ONT read set with a much better N50 (15 kbp) but still plenty of depth (1.8 Gbp).
+This ONT read set has a poor N50 (4.2 kbp). Throwing out shorter reads will improve the N50 at the cost of depth, but since this read set is so deep (5.6 Gbp), that trade-off is worth it. Run [Filtlong](https://github.com/rrwick/Filtlong) with `--min_length 6000` to discard reads less than 6 kbp in length. You can then run Filtlong again with `--keep_percent 90` to throw out the worst 10% of reads.
 
-At this point you should have post-QC Illumina reads (in two FASTQ files) and post-QC ONT reads (in one FASTQ file).
+At this point you should have post-QC Illumina reads (in two FASTQ files) and post-QC ONT reads (in one FASTQ file). After these QC steps, your Illumina read set won't have changed much, but your ONT read will have a much better N50 (15 kbp) but still plenty of depth (1.8 Gbp).
+
+
+
+
+## Trycycler assembly
+
+In the Trycycler assembly step, you will be doing a long-read-only assembly, i.e. only using the ONT reads. The goal is to produce a complete assembly free of any structural errors. Small-scale errors are okay (and probably inevitable) – they will be dealt with in subsequent polishing steps.
+
+Trycycler is multi-step process, and you'll find lots of details in [the Trycycler documentation](https://github.com/rrwick/Trycycler/wiki). Briefly, the steps are:
+1. Running `trycycler subsample` to produce a group of semi-independent read subsets.
+2. Making an assembly from each subset. It helps to use a variety of assemblers, e.g. [Flye](https://github.com/fenderglass/Flye), [Raven](https://github.com/lbcb-sci/raven) and [miniasm](https://github.com/lh3/miniasm)/[Minipolish](https://github.com/rrwick/Minipolish).
+3. Running `trycycler cluster` to cluster contigs from these assemblies. You'll then need to decide which clusters represent genuine replicons (and should be kept) and which are erroneous (and should be discarded). This is a key point of human judgement in the Trycycler pipeline. Hint: the _S. aureus_ JKD6159 genome has one chromosome, one 21 kbp plasmid and a phage sequence that appears in both circular and integrated in the chromosome.
+4. Running `trycycler reconcile` on each cluster. This step usually requires human judgement and interaction. Some contigs may not circularise and will need to be repaired or discarded. Small contigs might have duplicated sequence (e.g. the 21 kbp plasmid assembled into a 42 kbp contig) and will need to be trimmed. Some contigs may have large errors that result in poor alignment with other contigs. This is the hardest part of Trycycler assembly – it gets easier after this!
+5. Running `trycycler msa` on each cluster to generate a multiple sequence alignment.
+6. Running `trycycler partition` to assign each read to a cluster.
+7. Running `trycycler consensus` to generate a consensus sequence for each cluster.
+
+When you are finished, you should have a `7_final_consensus.fasta` file for each of your clusters.
+
+
+
+
+## Medaka polishing
+
+Medaka polishing aims to fix as many remaining errors in your assembly using only ONT reads. The goal is to produce the best possible ONT-only assembly.
+
+Medaka is pretty easy to run – the only key thing is matching its model to your pore/speed/basecaller. For this dataset, the `r104_e81_sup_g610` model is the best match.
+
+
+
 
 
 
