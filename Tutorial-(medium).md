@@ -56,7 +56,7 @@ When you are finished, you should have a `7_final_consensus.fasta` file for each
 
 [Medaka](https://github.com/nanoporetech/medaka) polishing aims to fix as many remaining errors in your assembly using only ONT reads. The goal is to produce the best possible ONT-only assembly.
 
-Medaka is pretty easy to run – the only key thing is matching its model to your pore/speed/basecaller. For this dataset, the `r104_e81_sup_g610` model is the best match.
+Medaka is pretty easy to run – the only key thing is matching its model to your pore/speed/basecaller. For this dataset, the `r104_e81_sup_g610` model is the best match. Also note that while Medaka can use GPU acceleration, this isn't necessary for a bacterial genome – running it on a CPU is fine.
 
 Since Trycycler partitions reads for each cluster, you can run Medaka on a per-replicon basis using Trycycler's partitioned reads ([read more here](https://github.com/rrwick/Trycycler/wiki/Polishing-after-Trycycler)).
 
