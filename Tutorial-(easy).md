@@ -5,7 +5,7 @@ Welcome to the **EASY** version of the tutorial. Here you will be given:
 * Expected results after each step.
 * Tips and guidelines along the way.
 
-Assuming your [[required software|Requirements#software]] is installed and working, this should be foolproof!
+Assuming your [[required software|Requirements#software]] is installed and working, this should be (mostly) foolproof!
 
 
 
@@ -115,7 +115,15 @@ rm -r read_subsets
 
 ### Trycycler step 3: clustering contigs
 
-Running `trycycler cluster` to cluster contigs from these assemblies. You'll then need to decide which clusters represent genuine replicons (and should be kept) and which are erroneous (and should be discarded). This is a key point of human judgement in the Trycycler pipeline. Hint: the _S. aureus_ JKD6159 genome has one chromosome, one 21 kbp plasmid and a phage sequence that appears in both circular and integrated in the chromosome. You can discard or keep the phage cluster, but note that my reference assembly for this genome does _not_ include a separate contig for the phage (i.e. it only contains the integrated version).
+Run `trycycler cluster` to cluster contigs from these assemblies.
+```bash
+trycycler cluster --assemblies assemblies/*.fasta --reads reads.fastq --out_dir trycycler
+```
+
+You'll now need to decide which clusters represent genuine replicons (and should be kept) and which are erroneous (and should be discarded). This is a key point of human judgement in the Trycycler pipeline.
+
+
+Hint: the _S. aureus_ JKD6159 genome has one chromosome, one 21 kbp plasmid and a phage sequence that appears in both circular and integrated in the chromosome. You can discard or keep the phage cluster, but note that my reference assembly for this genome does _not_ include a separate contig for the phage (i.e. it only contains the integrated version).
 
 
 ### Trycycler step 4: reconciling clusters
