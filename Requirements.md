@@ -38,3 +38,4 @@ You'll need a lot of command-line tools installed to do this tutorial, and as ev
 * A text editor that can handle large (multi-megabyte) files:
   * [Sublime Text](https://www.sublimetext.com) and [Atom](https://atom.io) are good choices if you want a GUI editor.
   * Command-line editors like [Vim](https://www.vim.org) and [Emacs](https://www.gnu.org/software/emacs) are also appropriate.
+* A phylogeny-viewer, such as [FigTree](http://tree.bio.ed.ac.uk/software/figtree)
