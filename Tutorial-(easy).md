@@ -170,11 +170,19 @@ We now run `trycycler reconcile` on each cluster. Let's start with cluster 1.
 ```bash
 trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_001
 ```
+My first attempt resulted in this error:
+```
+Error: failed to circularise sequence K_utg000001l because it contained too large of a start-end gap. You can either increase the value of the --max_add_seq/--max_add_seq_percent parameters or exclude the sequence altogether and try again.
+```
+I.e. `K_utg000001l` was missing too much sequence to be circularised. Let's exclude it (renaming it to not end in `.fasta` is sufficient) and try again.
+```bash
+mv trycycler/cluster_001/1_contigs/K_utg000001l.fasta trycycler/cluster_001/1_contigs/K_utg000001l.fasta.bad
+trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_001
+```
 
 
 
-
-Now let's reconcile cluster 2:
+Now let's reconcile cluster 2.
 ```bash
 trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_002
 ```
