@@ -84,12 +84,7 @@ Polypolish is a very safe polisher, i.e. it's unlikely to introduce any errors d
 
 At this point your Trycycler+Medaka+Polypolish assembly may be perfect! However, since Polypolish is conservative, it may have left some errors, e.g. in regions of low Illumina depth. So you should now try other short-read polishing tools to see if they make any changes. I recommend [POLCA](https://github.com/alekseyzimin/masurca) (because it has a low chance of introduced errors) and [FMLRC2](https://github.com/HudsonAlpha/fmlrc2) (because it can sometimes fix errors other tools cannot). [ntEdit](https://github.com/bcgsc/ntEdit), [HyPo](https://github.com/kensung-lab/hypo) and [NextPolish](https://github.com/Nextomics/NextPolish) might also be worth a try, see the [Polypolish paper](https://doi.org/10.1371/journal.pcbi.1009802) for more details on these tools.
 
-However, do NOT assume any changes made in this step are necessarily improvements. Rather, interpret them as hypotheses. Each changed region of the genome should be manually examined in IGV so you can decide whether or not you believe it:
-* Use the `compare_assemblies.py` script (see [[Comparing assemblies]]) to find regions with differences.
-* Align both short and long reads to the assembly before and after changes were made.
-* View the alignments in IGV for each region. I find it helpful to have two simultaneous instances of IGV: one for the 'before' assembly and one for the 'after' assembly.
-* Sometimes one version of the assembly is clearly better/worse in both Illumina and ONT alignments.
-* Sometimes Illumina reads prefer one version of the assembly while ONT reads prefer the other. These are tough cases and may take some detective work! Is the region in a repeat? Is there genomic heterogeneity here? Is the difference in a homopolymer? Is difference in a methylation motif?
+However, do NOT assume any changes made in this step are necessarily improvements. Rather, interpret them as hypotheses. Each changed region of the genome should be manually examined in IGV (both before and after the change) so you can decide whether or not you believe it. There can be tough cases which may take some detective work!
 
 
 
