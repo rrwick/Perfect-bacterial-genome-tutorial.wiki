@@ -75,17 +75,16 @@ Trycycler is multi-step process, and you'll find lots of details in [the Trycycl
 
 ### Trycycler step 1: subsampling reads
 
-Running `trycycler subsample` to produce a group of semi-independent read subsets.
-
+Run `trycycler subsample` to produce a group of semi-independent read subsets.
 ```bash
 trycycler subsample --reads reads_qc/ont.fastq --out_dir read_subsets
 ```
+After this finishes, you should have 12 FASTQ files in the `read_subsets` directory.
 
 
 ### Trycycler step 2: assembly
 
-Making an assembly from each subset. It helps to use a variety of assemblers, e.g. [Flye](https://github.com/fenderglass/Flye), [Raven](https://github.com/lbcb-sci/raven) and [miniasm](https://github.com/lh3/miniasm)/[Minipolish](https://github.com/rrwick/Minipolish).
-
+Make an assembly from each read subset. It helps to use a variety of assemblers, here we use [Flye](https://github.com/fenderglass/Flye), [miniasm](https://github.com/lh3/miniasm)/[Minipolish](https://github.com/rrwick/Minipolish) and [Raven](https://github.com/lbcb-sci/raven).
 ```bash
 threads=16  # change as appropriate for your system
 mkdir assemblies
@@ -106,6 +105,11 @@ flye --nano-raw read_subsets/sample_10.fastq --threads "$threads" --out-dir asse
 miniasm_and_minipolish.sh read_subsets/sample_11.fastq "$threads" > assembly_11.gfa && any2fasta assembly_11.gfa > assemblies/assembly_11.fasta && rm assembly_11.gfa
 raven --threads "$threads" read_subsets/sample_12.fastq > assemblies/assembly_12.fasta && rm raven.cereal
 ```
+After this finishes, you should have 12 FASTA files in the `assemblies` directory. If all went well, you can now delete the read subsets to save space.
+```bash
+rm -r read_subsets
+```
+
 
 ### Trycycler step 3: clustering contigs
 
