@@ -107,7 +107,7 @@ flye --nano-raw read_subsets/sample_10.fastq --threads "$threads" --out-dir asse
 miniasm_and_minipolish.sh read_subsets/sample_11.fastq "$threads" > assembly_11.gfa && any2fasta assembly_11.gfa > assemblies/assembly_11.fasta && rm assembly_11.gfa
 raven --threads "$threads" read_subsets/sample_12.fastq > assemblies/assembly_12.fasta && rm raven.cereal
 ```
-After this finishes, you should have 12 FASTA files in the `assemblies` directory, all about 3 Mbp in size. If it worked as expected, you can now delete the read subsets to save space.
+After this finishes, you should have 12 FASTA files in the `assemblies` directory, each about 3 Mbp in size. If it worked as expected, you can now delete the read subsets to save space.
 ```bash
 rm -r read_subsets
 ```
