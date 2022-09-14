@@ -196,22 +196,64 @@ Now let's reconcile cluster 2.
 ```bash
 trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_002
 ```
+This command immediately fails because one contig (`J_contig_1`) is twice as long as the rest. Let's exclude that one and try again.
+```bash
+mv trycycler/cluster_002/1_contigs/J_contig_1.fasta trycycler/cluster_002/1_contigs/J_contig_1.fasta.bad
+trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_002
+```
+And it now it finished without error!
+
+Each of your clusters should now have a `2_all_seqs.fasta` file which contains that cluster's contigs with the same strand, same starting position and clean circularisation.
 
 
 
 ### Trycycler step 5: multiple sequence alignment
 
-Running `trycycler msa` on each cluster to generate a multiple sequence alignment.
+Now you can run `trycycler msa` on each cluster to generate a multiple sequence alignment.
+```bash
+trycycler msa --cluster_dir trycycler/cluster_001
+trycycler msa --cluster_dir trycycler/cluster_002
+```
+
+Each of your clusters should now have a `3_msa.fasta` file that contains the same sequences as the `2_all_seqs.fasta` file but aligned to each other.
 
 
 ### Trycycler step 6: read partitioning
 
-Running `trycycler partition` to assign each read to a cluster.
+Now run `trycycler partition` to assign each read to a cluster.
+```bash
+trycycler partition --reads reads_qc/ont.fastq --cluster_dirs trycycler/cluster_*
+```
+
+Each of your clusters should now have a `4_reads.fastq` file that contains the reads associated with the cluster. These will be used in the next Trycycler step (consensus) and during Medaka polishing.
 
 
 ### Trycycler step 7: consensus generation
 
-Running `trycycler consensus` to generate a consensus sequence for each cluster.
+The final Trycycler step is to run `trycycler consensus` to generate a consensus sequence for each cluster.
+```bash
+trycycler consensus --cluster_dir trycycler/cluster_001
+trycycler consensus --cluster_dir trycycler/cluster_002
+```
 
-When you are finished, you should have a `7_final_consensus.fasta` file for each of your clusters.
+When you are finished, you should have a `7_final_consensus.fasta` file for each of your clusters. Let's merge them into a single FASTA file.
+```bash
+cat trycycler/cluster_*/7_final_consensus.fasta > trycycler.fasta
+```
 
+
+
+## Medaka polishing
+
+[Medaka](https://github.com/nanoporetech/medaka) polishing aims to fix as many remaining errors in your assembly using only ONT reads. The goal is to produce the best possible ONT-only assembly.
+
+Medaka is pretty easy to run – the only key thing is matching its model to your pore/speed/basecaller. For this dataset, the `r104_e81_sup_g610` model is the best match. Also note that while Medaka can use GPU acceleration, this isn't necessary for a bacterial genome – running it on a CPU is fine.
+
+Since Trycycler partitions reads for each cluster, you can run Medaka on a per-replicon basis using Trycycler's partitioned reads ([read more here](https://github.com/rrwick/Trycycler/wiki/Polishing-after-Trycycler)).
+```bash
+medaka_consensus -i trycycler/cluster_001/4_reads.fastq -d trycycler/cluster_001/7_final_consensus.fasta -o trycycler/cluster_001/medaka -m r104_e81_sup_g610
+mv trycycler/cluster_001/medaka/consensus.fasta trycycler/cluster_001/8_medaka.fasta
+rm -r trycycler/cluster_001/medaka trycycler/cluster_001/*.fai trycycler/cluster_001/*.mmi
+```
+
+When you are finished, you should have an `8_medaka.fasta` file for each of your clusters. You can now merge these together to form a single FASTA file for your ONT-only _S. aureus_ JKD6159 assembly.
