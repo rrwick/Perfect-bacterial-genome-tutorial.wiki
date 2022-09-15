@@ -306,6 +306,16 @@ polca.sh -a trycycler_medaka_polypolish.fasta -r reads_qc/illumina_1.fastq.gz" "
 seqtk seq trycycler_medaka_polypolish.fasta.PolcaCorrected.fa | paste - - | sort | tr '\t' '\n' > trycycler_medaka_polypolish_polca.fasta  # remove newlines from sequence and restore contig order
 rm *PolcaCorrected.fa *.amb *.ann *.bai *.bam *.batches *.bwt *.fai *.names *.pac *.report *.sa *.sam *.success *.vcf
 ```
+
+You can then see what changes POLCA made.
 ```bash
 compare_assemblies.py trycycler_medaka_polypolish.fasta trycycler_medaka_polypolish_polca.fasta
 ```
+
+While there are other short-read polishers you can try (e.g. [FMLRC2](https://github.com/HudsonAlpha/fmlrc2)), they have a much higher risk of introducing errors, so their changes must be viewed sceptically. We will therefore not use them here in the easy tutorial – see the [medium](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/Tutorial-%28medium%29) tutorial for more details.
+
+
+
+## Check your work
+
+You can now compare your assembly to mine (the reference assembly on the [[sample data]] page) to see if there are any differences. The `compare_assemblies.py` script will be useful here, but note that it requires contigs to have the same strand and starting position, so you might need to 'rotate' some of your sequences before running it.
