@@ -70,7 +70,7 @@ When you are finished, you should have an `8_medaka.fasta` file for each of your
 At this point your Trycycler+Medaka assembly is the best possible genome you can get using only ONT reads. If all went well, it should only contain small-scale errors (mostly single-bp substitutions and indels). The goal of short-read polishing is to fix these small-scale errors using Illumina reads.
 
 Polypolish is a very safe polisher, i.e. it's unlikely to introduce any errors during polishing, so you should use it first. Follow the instructions in [the Polypolish documentation](https://github.com/rrwick/Polypolish/wiki). Briefly, the steps are:
-1. Aligning your Illumina reads to your assembly using the all-alignments-per-read option. This is done separately for the `_1` and `_2` files.
+1. Aligning your Illumina reads (separately for the `_1` and `_2` files) to your assembly using the all-alignments-per-read option.
 2. Running Polypolish's [insert size filter](https://github.com/rrwick/Polypolish/wiki/Insert-size-filter) to exclude alignments with incongruous insert sizes.
 3. Running Polypolish with the filtered alignments.
 
