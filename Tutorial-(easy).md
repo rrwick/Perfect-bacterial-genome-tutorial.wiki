@@ -254,6 +254,58 @@ Since Trycycler partitions reads for each cluster, you can run Medaka on a per-r
 medaka_consensus -i trycycler/cluster_001/4_reads.fastq -d trycycler/cluster_001/7_final_consensus.fasta -o trycycler/cluster_001/medaka -m r104_e81_sup_g610
 mv trycycler/cluster_001/medaka/consensus.fasta trycycler/cluster_001/8_medaka.fasta
 rm -r trycycler/cluster_001/medaka trycycler/cluster_001/*.fai trycycler/cluster_001/*.mmi
+
+medaka_consensus -i trycycler/cluster_002/4_reads.fastq -d trycycler/cluster_002/7_final_consensus.fasta -o trycycler/cluster_002/medaka -m r104_e81_sup_g610
+mv trycycler/cluster_002/medaka/consensus.fasta trycycler/cluster_002/8_medaka.fasta
+rm -r trycycler/cluster_002/medaka trycycler/cluster_002/*.fai trycycler/cluster_002/*.mmi
 ```
 
 When you are finished, you should have an `8_medaka.fasta` file for each of your clusters. You can now merge these together to form a single FASTA file for your ONT-only _S. aureus_ JKD6159 assembly.
+```bash
+cat trycycler/cluster_*/8_medaka.fasta > trycycler_medaka.fasta
+```
+
+
+
+## Polypolish polishing
+
+At this point your Trycycler+Medaka assembly is the best possible genome you can get using only ONT reads. If all went well, it should only contain small-scale errors (mostly single-bp substitutions and indels). The goal of short-read polishing is to fix these small-scale errors using Illumina reads.
+
+Polypolish is a very safe polisher, i.e. it's unlikely to introduce any errors during polishing, so you should use it first.
+
+
+First, align your Illumina reads (separately for the `_1` and `_2` files) to your assembly using the all-alignments-per-read option.
+```bash
+bwa index trycycler_medaka.fasta
+bwa mem -t 16 -a trycycler_medaka.fasta reads_qc/illumina_1.fastq.gz > alignments_1.sam
+bwa mem -t 16 -a trycycler_medaka.fasta reads_qc/illumina_2.fastq.gz > alignments_2.sam
+```
+Then run Polypolish's [insert size filter](https://github.com/rrwick/Polypolish/wiki/Insert-size-filter) to exclude alignments with incongruous insert sizes.
+```bash
+polypolish_insert_filter.py --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam
+```
+Then run Polypolish with the filtered alignments. 
+```bash
+polypolish trycycler_medaka.fasta filtered_1.sam filtered_2.sam > trycycler_medaka_polypolish.fasta
+rm *.bwt *.pac *.ann *.amb *.sa *.sam
+```
+
+When you are finished, you should have a FASTA file for your Trycycler+Medaka+Polypolish assembly. It's a good idea to compare ([read more here](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/Comparing-assemblies)) this against your Trycycler+Medaka assembly, i.e. to see exactly what changes Polypolish made.
+```bash
+compare_assemblies.py trycycler_medaka.fasta trycycler_medaka_polypolish.fasta
+```
+The expectation is that Polypolish's changes are small (mostly single-bp) and sparsely distributed across the genome. If you see large changes or clusters of changes, that's a red flag that something odd could be happening at that part of the genome.
+
+
+
+## Other short-read polishing
+
+At this point your Trycycler+Medaka+Polypolish assembly may be perfect! However, since Polypolish is conservative, it may have left some errors, e.g. in regions of low Illumina depth. So you should now try other short-read polishing tools to see if they make any changes. I recommend [POLCA](https://github.com/alekseyzimin/masurca) because it has a low chance of introduced errors).
+```bash
+polca.sh -a trycycler_medaka_polypolish.fasta -r reads_qc/illumina_1.fastq.gz" "reads_qc/illumina_2.fastq.gz -t 16
+seqtk seq trycycler_medaka_polypolish.fasta.PolcaCorrected.fa | paste - - | sort | tr '\t' '\n' > trycycler_medaka_polypolish_polca.fasta  # remove newlines from sequence and restore contig order
+rm *PolcaCorrected.fa *.amb *.ann *.bai *.bam *.batches *.bwt *.fai *.names *.pac *.report *.sa *.sam *.success *.vcf
+```
+```bash
+compare_assemblies.py trycycler_medaka_polypolish.fasta trycycler_medaka_polypolish_polca.fasta
+```
