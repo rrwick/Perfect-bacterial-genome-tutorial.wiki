@@ -32,7 +32,7 @@ You'll need a lot of command-line tools installed to do this tutorial, and as ev
 * Required long-read assemblers: [Flye](https://github.com/fenderglass/Flye), [Raven](https://github.com/lbcb-sci/raven) and [miniasm](https://github.com/lh3/miniasm)/[Minipolish](https://github.com/rrwick/Minipolish)
 * Optional long-read assemblers: [Canu](https://github.com/marbl/canu), [NECAT](https://github.com/xiaochuanle/NECAT), [NextDenovo](https://github.com/Nextomics/NextDenovo)/[NextPolish](https://github.com/Nextomics/NextPolish), [Redbean](https://github.com/ruanjue/wtdbg2) and [Shasta](https://github.com/chanzuckerberg/shasta)
 * Long-read polisher: [Medaka](https://github.com/nanoporetech/medaka)
-* Required short-read polishers: [Polypolish](https://github.com/rrwick/Polypolish), [POLCA](https://github.com/alekseyzimin/masurca) and [FMLRC2](https://github.com/HudsonAlpha/fmlrc2)
+* Required short-read polishers: [Polypolish](https://github.com/rrwick/Polypolish), [POLCA](https://github.com/alekseyzimin/masurca) and [ropebwt2](https://github.com/lh3/ropebwt2)/[FMLRC2](https://github.com/HudsonAlpha/fmlrc2)
 * Optional short-read polishers: [ntEdit](https://github.com/bcgsc/ntEdit), [HyPo](https://github.com/kensung-lab/hypo) and [NextPolish](https://github.com/Nextomics/NextPolish)
 * Alignment visualisation: [IGV](https://software.broadinstitute.org/software/igv)
 * A text editor that can handle large (multi-megabyte) files:
