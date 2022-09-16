@@ -6,7 +6,7 @@ Before you begin, check out the [[Requirements]] and [[Sample data]] pages to ma
 
 You can then proceed to the tutorial, choosing your difficulty level:
 * [[EASY|Tutorial (easy)]]. This will take you step-by-step through the entire process of assembling the sample _S. aureus_ data. Exact commands are provided (so you shouldn't have to read the documentation for any of the software) and expected results are described after each step. Not too much thinking or problem-solving is required.
-* [[MEDIUM|Tutorial (medium)]]. This will give you moderately-detailed instructions. Exact commands are not always given (so you will need to consult software documentation), but tips and guidelines are given along the way to help you stay on track.
+* [[MEDIUM|Tutorial (medium)]]. This will give you moderately-detailed instructions. Exact commands are not given (so you will need to consult software documentation), but there are tips and guidelines along the way to help you stay on track.
 * [[HARD|Tutorial (hard)]]. This will only give brief and high-level instructions. You'll have to figure things out on your own!
 
 Stepping through the easy tutorial won't be very educational, so I'd encourage you to try at least medium. You can always consult the easy version if you get stuck. Also note that the easy and medium tutorials assume you're assembling the _S. aureus_ [[sample data]], while the hard tutorial is sufficiently high-level to work with any decent ONT+Illumina dataset.
