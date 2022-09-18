@@ -1,8 +1,8 @@
 ## Skills
 
-This tutorial was written with the assumption that you have basic Linux (or Unix or Mac) [CLI](https://en.wikipedia.org/wiki/Command-line_interface) skills: you should be able to navigate directories, run tools, use the pipe, etc. It also assumes familiarity with bioinformatics file formats like FASTA and FASTQ.
+This tutorial was written with the assumption that you have basic Linux/Unix/Mac [CLI](https://en.wikipedia.org/wiki/Command-line_interface) skills: you should be able to navigate directories, run tools, use the pipe, etc. It also assumes familiarity with bioinformatics file formats like FASTA and FASTQ.
 
-Here's a made-up one-liner to use as a test:
+Here's a one-liner I made up as a skill test:
 ```bash
 cat *.fasta | grep '>' | sort > header_lines
 ```
@@ -15,7 +15,7 @@ Can you follow the logic and understand that command? If so, you should be good 
 
 ## Data
 
-You'll need a good hybrid read set of both Illumina and ONT reads to assemble. Visit the [[Sample data]] page to download a nice _S. aureus_ hybrid read set. The [[easy|Tutorial (easy)]] and [[medium|Tutorial (medium)]] versions of the tutorial assume that you are using this sample data set, while the [[hard|Tutorial (hard)]] version is more general and can be done with any good read set.
+You'll need a good hybrid read set of both Illumina and ONT reads to assemble. Visit the [[Sample data]] page to download suitable _S. aureus_ data. The [[easy|Tutorial (easy)]] and [[medium|Tutorial (medium)]] versions of the tutorial assume that you are using the R10.4 and Illumina reads from this sample data set. The [[hard|Tutorial (hard)]] version is more general and can be done with any good read set.
 
 What do I mean by 'good' and how good must your reads be? In order to get a _perfect_ bacterial genome assembly, your reads should be deep: ideally 200× or more for both Illumina and ONT. And your ONT reads should be long (ideally an N50 of 15 kbp or more). If your data doesn't meet this high standard, you can certainly still follow the tutorial, but it might be harder, and you might not be able to assemble your genome to zero-error perfection.
 
@@ -23,7 +23,7 @@ What do I mean by 'good' and how good must your reads be? In order to get a _per
 
 ## Software
 
-You'll need a lot of command-line tools installed to do this tutorial, and as every bioinformatician knows, installing software can often be the hardest part! Here's a list of what you'll need, but I won't provide detailed installation instructions here – you'll need to consult each tool's documentation. A lot of these are available on [Bioconda](https://bioconda.github.io), which can make installation much easier.
+You'll need a lot of command-line tools installed to do this tutorial, and as every bioinformatician knows, installing software can often be the hardest part! Here's a list of what you'll need, but I won't provide detailed installation instructions – you'll need to consult each tool's documentation. A lot of these are available on [Bioconda](https://bioconda.github.io), which can make installation much easier.
 
 * Read alignment: [minimap2](https://github.com/lh3/minimap2) and [BWA](https://github.com/lh3/bwa)
 * Read QC: [Filtlong](https://github.com/rrwick/Filtlong) and [fastp](https://github.com/OpenGene/fastp)
