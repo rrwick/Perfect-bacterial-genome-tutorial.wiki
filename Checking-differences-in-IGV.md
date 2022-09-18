@@ -66,11 +66,18 @@ rm before* after*
 
 ## Example 1
 
+This example shows a homopolymer-length change made by POLCA.
+
 <p align="center"><picture><source srcset="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/IGV_check_accepted-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/IGV_check_accepted.png" alt="IGV example 1 - accepted change" width="90%"></picture></p>
 
+In this case, I think the 'after' assembly (on the right) is better. The Illumina reads align without any indels, and we know that Illumina reads are more reliable than ONT reads in homopolymers.
 
 
 
 ## Example 2
 
+This example shows a multi-base change made by FMLRC2.
+
 <p align="center"><picture><source srcset="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/IGV_check_rejected-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/IGV_check_rejected.png" alt="IGV example 2 - rejected change" width="90%"></picture></p>
+
+In this case, I think the 'before' assembly (on the left) is better. Both Illumina and ONT reads align cleanly in the 'before' assembly, and both Illumina and ONT read alignments have a lot of errors in the 'after' assembly.
