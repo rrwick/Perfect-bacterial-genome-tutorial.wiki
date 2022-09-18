@@ -66,6 +66,11 @@ rm before* after*
 
 ## Example 1
 
+<p align="center"><picture><source srcset="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/IGV_check_accepted-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/IGV_check_accepted.png" alt="IGV example 1 - accepted change" width="90%"></picture></p>
+
+
 
 
 ## Example 2
+
+<p align="center"><picture><source srcset="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/IGV_check_rejected-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/IGV_check_rejected.png" alt="IGV example 2 - rejected change" width="90%"></picture></p>
