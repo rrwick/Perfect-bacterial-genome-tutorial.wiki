@@ -7,5 +7,5 @@
   * [[Hard|Tutorial (hard)]]
 * Other info:
   * [[Comparing assemblies]]
-  * [[Checking changes in IGV]]
+  * [[Checking differences in IGV]]
   * [[FAQ and miscellaneous tips]]
