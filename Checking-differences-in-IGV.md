@@ -70,7 +70,7 @@ This example shows a homopolymer-length change made by POLCA.
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/IGV_check_accepted-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/IGV_check_accepted.png" alt="IGV example 1 - accepted change" width="90%"></picture></p>
 
-In this case, I think the 'after' assembly (on the right) is better. The Illumina reads align without any indels, and we know that Illumina reads are more reliable than ONT reads in homopolymers.
+In this case, I think the 'after' assembly (on the right) is better. The Illumina reads align without any indels, and we know that Illumina reads are more reliable than ONT reads in homopolymers. Also, the low Illumina read depth in this region explains why Polypolish did not fix the error – it is lower than the default `--min_depth` setting in Polypolish.
 
 
 
