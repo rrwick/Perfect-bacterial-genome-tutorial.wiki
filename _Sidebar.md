@@ -9,3 +9,4 @@
   * [[Comparing assemblies]]
   * [[Checking differences in IGV]]
   * [[FAQ and miscellaneous tips]]
+  * [[Poster]]
