@@ -38,7 +38,7 @@ In case the figshare links aren't working, the sample data is also hosted here o
 
 
 The same files are also available on NCBI:
-* [Reference assembly](https://www.ncbi.nlm.nih.gov/assembly/GCA_000144955.2)
+* [Reference assembly](https://www.ncbi.nlm.nih.gov/assembly/GCF_000144955.2)
 * [Illumina reads](https://trace.ncbi.nlm.nih.gov/Traces/index.html?run=SRR21386014)
 * ONT R10.4 reads: [raw](https://trace.ncbi.nlm.nih.gov/Traces/index.html?run=SRR21386013), [basecalled](https://trace.ncbi.nlm.nih.gov/Traces/index.html?run=SRR21386012)
 * ONT R9.4.1 reads: [raw](https://trace.ncbi.nlm.nih.gov/Traces/index.html?run=SRR21386011), [basecalled](https://trace.ncbi.nlm.nih.gov/Traces/index.html?run=SRR21386010)
