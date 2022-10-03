@@ -2,7 +2,7 @@ This tutorial assumes that you are aiming for the best possible bacterial genome
 
 However, it many contexts, an automated assembly workflow is needed, and this page gives my recommendations for such a workflow. It differs from the main tutorial by using [Flye](https://github.com/fenderglass/Flye) instead of Trycycler for long-read assembly and limiting short-read polishing to the tools with the lowest rates of introduced errors ([Polypolish](https://github.com/rrwick/Polypolish) and [POLCA](https://github.com/alekseyzimin/masurca)).
 
-While this can often work very well, you should not assume the results are error-free. In particular, structural assembly errors (e.g. incomplete circularisation, doubled plasmids) are likely, as these are what Trycycler aims to avoid.
+While this can often work very well, you should not assume the results are error-free. In particular, structural assembly errors (e.g. incomplete circularisation, doubled plasmids) are possible, as these are what Trycycler aims to avoid.
 
 
 
@@ -48,6 +48,8 @@ flye --nano-hq reads_qc/ont.fastq --threads "$threads" --out-dir flye
 rotate_circular_gfa.py flye/assembly_graph.gfa > flye.fasta
 rm -r flye  # clean up
 ```
+
+This uses the `rotate_circular_gfa.py` script to convert the Flye GFA to a FASTA file, rotating any circular contigs by half their length. This serves to move any missing/duplicated bases at the start/end of contigs into the middle, where subsequence polishing can (hopefully) fix the error.
 
 
 
