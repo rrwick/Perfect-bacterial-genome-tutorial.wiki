@@ -7,7 +7,12 @@ While this can often work very well, you should not assume the results are error
 
 
 ## Requirements
-
+* Read alignment: [minimap2](https://github.com/lh3/minimap2), [BWA](https://github.com/lh3/bwa) and [Samtools](http://www.htslib.org)
+* Read QC: [Filtlong](https://github.com/rrwick/Filtlong) and [fastp](https://github.com/OpenGene/fastp)
+* Long-read assembly: [Flye](https://github.com/fenderglass/Flye) and the [`rotate_circular_gfa.py`](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/blob/main/scripts/rotate_circular_gfa.py) script (which you can find in the [scripts directory](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/tree/main/scripts) of this repo)
+* Long-read polishing: [Medaka](https://github.com/nanoporetech/medaka)
+* Short-read polishing: [Polypolish](https://github.com/rrwick/Polypolish) and [POLCA](https://github.com/alekseyzimin/masurca)
+* Sequence file manipulation: [seqtk](https://github.com/lh3/seqtk)
 
 
 
