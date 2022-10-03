@@ -34,6 +34,7 @@ You'll need a lot of command-line tools installed to do this tutorial, and as ev
 * Long-read polisher: [Medaka](https://github.com/nanoporetech/medaka)
 * Required short-read polishers: [Polypolish](https://github.com/rrwick/Polypolish), [POLCA](https://github.com/alekseyzimin/masurca) and [ropebwt2](https://github.com/lh3/ropebwt2)/[FMLRC2](https://github.com/HudsonAlpha/fmlrc2)
 * Optional short-read polishers: [ntEdit](https://github.com/bcgsc/ntEdit), [HyPo](https://github.com/kensung-lab/hypo) and [NextPolish](https://github.com/Nextomics/NextPolish)
+* Sequence file manipulation: [seqtk](https://github.com/lh3/seqtk)
 * Alignment visualisation: [IGV](https://software.broadinstitute.org/software/igv)
 * A text editor that can handle large (multi-megabyte) files:
   * [Sublime Text](https://www.sublimetext.com) and [Atom](https://atom.io) are good choices if you want a GUI editor.
