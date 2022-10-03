@@ -25,7 +25,7 @@ What do I mean by 'good' and how good must your reads be? In order to get a _per
 
 You'll need a lot of command-line tools installed to do this tutorial, and as every bioinformatician knows, installing software can often be the hardest part! Here's a list of what you'll need, but I won't provide detailed installation instructions – you'll need to consult each tool's documentation. A lot of these are available on [Bioconda](https://bioconda.github.io), which can make installation much easier.
 
-* Read alignment: [minimap2](https://github.com/lh3/minimap2) and [BWA](https://github.com/lh3/bwa)
+* Read alignment: [minimap2](https://github.com/lh3/minimap2), [BWA](https://github.com/lh3/bwa) and [Samtools](http://www.htslib.org)
 * Read QC: [Filtlong](https://github.com/rrwick/Filtlong) and [fastp](https://github.com/OpenGene/fastp)
 * Consensus long-read assembler: [Trycycler](https://github.com/rrwick/Trycycler).
   * Trycycler has a few other software requirements, see the [software requirements page](https://github.com/rrwick/Trycycler/wiki/Software-requirements) of its documentation.
