@@ -84,4 +84,4 @@ seqtk seq flye_medaka_polypolish.fasta.PolcaCorrected.fa | paste - - | sort | tr
 rm *PolcaCorrected.fa *.amb *.ann *.bai *.bam *.batches *.bwt *.fai *.names *.pac *.report *.sa *.sam *.success *.vcf *.err  # clean up
 ```
 
-The resulting `flye_medaka_polypolish_polca.fasta` file now contains the final assembly.
+The resulting `flye_medaka_polypolish_polca.fasta` file contains the final assembly.
