@@ -83,3 +83,5 @@ polca.sh -a flye_medaka_polypolish.fasta -r reads_qc/illumina_1.fastq.gz" "reads
 seqtk seq flye_medaka_polypolish.fasta.PolcaCorrected.fa | paste - - | sort | tr '\t' '\n' > flye_medaka_polypolish_polca.fasta  # restore contig order
 rm *PolcaCorrected.fa *.amb *.ann *.bai *.bam *.batches *.bwt *.fai *.names *.pac *.report *.sa *.sam *.success *.vcf *.err  # clean up
 ```
+
+The resulting `flye_medaka_polypolish_polca.fasta` file now contains the final assembly.
