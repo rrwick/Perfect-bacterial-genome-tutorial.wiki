@@ -8,5 +8,6 @@
 * Other info:
   * [[Comparing assemblies]]
   * [[Checking differences in IGV]]
+  * [[Automated assembly]]
   * [[FAQ and miscellaneous tips]]
   * [[Poster]]
