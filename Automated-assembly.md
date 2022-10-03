@@ -49,7 +49,7 @@ rotate_circular_gfa.py flye/assembly_graph.gfa > flye.fasta
 rm -r flye  # clean up
 ```
 
-This uses the `rotate_circular_gfa.py` script to convert the Flye GFA to a FASTA file, rotating any circular contigs by half their length. This serves to move any missing/duplicated bases at the start/end of contigs into the middle, where subsequence polishing can (hopefully) fix the error.
+The `rotate_circular_gfa.py` script converts the Flye GFA file to FASTA format, rotating any circular contigs by half their length. This serves to move any missing/duplicated bases at the start/end of contigs into the middle of the sequence where polishing can fix the error.
 
 
 
