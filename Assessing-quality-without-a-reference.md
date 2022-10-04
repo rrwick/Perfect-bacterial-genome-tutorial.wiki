@@ -12,7 +12,7 @@ We examined this in the [Polypolish paper](https://doi.org/10.1371/journal.pcbi.
 
 If you have short reads, then running [ALE](https://github.com/sc932/ALE) to get an ALE score is the best option. Larger ALE scores are better, and since ALE scores are negative, 'larger' means scores with a smaller magnitude and are closer to zero.
 
-To make this easier, we have created the [ale_score.py](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/blob/main/scripts/ale_score.py) script (which you can find in the [scripts directory](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/tree/main/scripts) of this repo). Just give it the assembly, the two Illumina read files and a thread count like this:
+To make this easier, we have created the [ale_score.sh](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/blob/main/scripts/ale_score.sh) script (which you can find in the [scripts directory](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/tree/main/scripts) of this repo). Just give it the assembly, the two Illumina read files and a thread count like this:
 ```bash
 ale_score.sh assembly.fasta reads/illumina_1.fastq.gz reads/illumina_2.fastq.gz 16
 ```
@@ -24,3 +24,9 @@ And it will produce a file (the assembly filename with `.ale` appended) which co
 ## Assessing with Prodigal
 
 If you don't have short reads, then you can run [Prodigal](https://github.com/hyattpd/Prodigal) and calculate the mean length of predicted proteins.
+
+To make this easier, we have created the [mean_prodigal_length.sh](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/blob/main/scripts/mean_prodigal_length.sh) script (which you can find in the [scripts directory](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/tree/main/scripts) of this repo). Just give it the assembly like this:
+```bash
+mean_prodigal_length.sh assembly.fasta
+```
+And it will produce a file (the assembly filename with `.prod` appended) which contains the mean Prodigal length.
