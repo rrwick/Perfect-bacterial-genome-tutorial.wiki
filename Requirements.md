@@ -40,3 +40,4 @@ You'll need a lot of command-line tools installed to do this tutorial, and as ev
   * [Sublime Text](https://www.sublimetext.com) and [Atom](https://atom.io) are good choices if you want a GUI editor.
   * Command-line editors like [Vim](https://www.vim.org) and [Emacs](https://www.gnu.org/software/emacs) are also appropriate.
 * A phylogeny-viewer, such as [FigTree](http://tree.bio.ed.ac.uk/software/figtree)
+* Optional tools for reference-free assembly assessment: [ALE](https://github.com/sc932/ALE) and [Prodigal](https://github.com/hyattpd/Prodigal)
