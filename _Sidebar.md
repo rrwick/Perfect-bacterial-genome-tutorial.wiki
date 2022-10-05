@@ -9,6 +9,7 @@
   * [[Comparing assemblies]]
   * [[Checking differences in IGV]]
   * [[Automated assembly]]
+  * [[Polishing with Clair3]]
   * [[Assessing quality without a reference]]
   * [[FAQ and miscellaneous tips]]
   * [[Poster]]
