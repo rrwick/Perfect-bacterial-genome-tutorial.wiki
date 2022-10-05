@@ -37,7 +37,7 @@ bcftools consensus -f trycycler.fasta clair3/filtered.vcf.gz | seqtk seq > trycy
 
 Clean up:
 ```bash
-rm -r clair3.bam clair3 "$model"
+rm -r clair3.bam* "$in".fai clair3 "$model"
 ```
 
 The above commands use an arbitrary quality threshold of `10`. You're welcome to try different thresholds and assess the results ([[with ALE |Assessing quality without a reference]]) to try to find a sweet spot where Clair3 is fixing the most errors while introducing the fewest errors.
