@@ -62,7 +62,8 @@ Since Trycycler partitions reads for each cluster, you can run Medaka on a per-r
 
 When you are finished, you should have an `8_medaka.fasta` file for each of your clusters. You can now merge these together to form a single FASTA file for your ONT-only _S. aureus_ JKD6159 assembly.
 
-While Medaka _usually_ makes an assembly better, I have encountered cases where it introduced more errors than it fixed. So you might want to use [ALE](https://github.com/sc932/ALE) to compare your Trycycler assembly to your Trycycler+Medaka assembly (see [[Assessing quality without a reference]]). Whichever is better should be used as input for short-read polishing in the next step.
+While Medaka usually makes an assembly better, I have encountered cases where it introduced more errors than it fixed, so you might want to 
+try [[polishing with Clair3]] as well. You can then use [ALE](https://github.com/sc932/ALE) to compare your Trycycler, Trycycler+Medaka and Trycycler+Clair3 assemblies (see [[Assessing quality without a reference]]). Whichever is best should be used as input for short-read polishing in the next step.
 
 
 
