@@ -68,7 +68,8 @@ Note that you probably can't get an _exact_ match with your Guppy version, e.g. 
 
 Consult the [Medaka documentation](https://github.com/nanoporetech/medaka) for more details, but note that you can run Medaka on a per-replicon basis using Trycycler's partitioned reads ([read more here](https://github.com/rrwick/Trycycler/wiki/Polishing-after-Trycycler)).
 
-While Medaka usually makes an assembly better, I have encountered cases where it introduced more errors than it fixed. So you might want to use [ALE](https://github.com/sc932/ALE) to compare your Trycycler assembly to your Trycycler+Medaka assembly (see [[Assessing quality without a reference]]). Whichever is better should be used as input for short-read polishing in the next step.
+While Medaka usually makes an assembly better, I have encountered cases where it introduced more errors than it fixed, so you might want to 
+try [[polishing with Clair3]] as well. You can then use [ALE](https://github.com/sc932/ALE) to compare your Trycycler, Trycycler+Medaka and Trycycler+Clair3 assemblies (see [[Assessing quality without a reference]]). Whichever is best should be used as input for short-read polishing in the next step.
 
 
 
