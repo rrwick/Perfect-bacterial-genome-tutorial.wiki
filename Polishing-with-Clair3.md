@@ -7,6 +7,7 @@ Like Medaka, Clair3 has different models trained on different ONT reads, so see 
 The commands below use these Bash variables. Set them as appropriate for your data/genome/system:
 ```bash
 in=trycycler.fasta
+out=trycycler_clair3.fasta
 ont=../reads_qc/ont.fastq
 threads=32
 model=r104_e81_sup_g5015
@@ -32,7 +33,7 @@ Filter the variants and create a consensus:
 ```bash
 bcftools view -i '%QUAL>=10' -O b clair3/merge_output.vcf.gz > clair3/filtered.vcf.gz
 bcftools index clair3/filtered.vcf.gz
-bcftools consensus -f trycycler.fasta clair3/filtered.vcf.gz | seqtk seq > trycycler_clair3.fasta
+bcftools consensus -f "$in" clair3/filtered.vcf.gz | seqtk seq > "$out"
 ```
 
 Clean up:
