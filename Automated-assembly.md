@@ -2,7 +2,7 @@ This tutorial assumes that you are aiming for the best possible bacterial genome
 
 However, in many contexts, an automated assembly workflow is needed, and this page gives my recommendations. This automated workflow differs from the main tutorial by using [Flye](https://github.com/fenderglass/Flye) instead of Trycycler for long-read assembly and limiting short-read polishing to the tools with the lowest rates of introduced errors ([Polypolish](https://github.com/rrwick/Polypolish) and [POLCA](https://github.com/alekseyzimin/masurca)).
 
-While this assembly method can often work very well, you should not assume the results are error-free. In particular, structural assembly errors (e.g. incomplete circularisation, doubled plasmids) are possible, as these are what Trycycler aims to avoid.
+While this assembly method can often work very well, you should not assume the results are error-free. In particular, structural assembly errors (e.g. fragmented replicons, doubled plasmids) are possible, as these are what Trycycler aims to avoid.
 
 
 
