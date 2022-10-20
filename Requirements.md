@@ -4,11 +4,9 @@ This tutorial was written with the assumption that you have basic Linux/Unix/Mac
 
 Here's a one-liner I made up as a skill test:
 ```bash
-cat *.fasta | grep '>' | sort > header_lines
+cat *.fasta | grep '>' | sort > headers
 ```
-That command takes the contents of a bunch of FASTA files (`cat *.fasta`), filters for the header lines (`grep '>'`), alphabetises the results (`sort`) and puts them in a file called `header_lines`.
-
-Can you follow the logic and understand that command? If so, you should be good to go! However, if that command looks like an incomprehensible foreign language, then you might find this tutorial difficult.
+Can you follow the logic and understand that command? It takes the contents of a bunch of FASTA files (`cat *.fasta`), filters for the header lines (`grep '>'`), alphabetises the results (`sort`) and puts them in a file called `headers`. If that was clear to you, then you should be good to go! However, if that command looks like an incomprehensible foreign language, then you might find this tutorial difficult.
 
 
 
