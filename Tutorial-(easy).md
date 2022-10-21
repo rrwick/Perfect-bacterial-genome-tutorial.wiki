@@ -276,9 +276,10 @@ Polypolish is a very safe polisher, i.e. it's unlikely to introduce any errors d
 
 First, align your Illumina reads (separately for the `_1` and `_2` files) to your assembly using the all-alignments-per-read option.
 ```bash
+threads=16
 bwa index trycycler_medaka.fasta
-bwa mem -t 16 -a trycycler_medaka.fasta reads_qc/illumina_1.fastq.gz > alignments_1.sam
-bwa mem -t 16 -a trycycler_medaka.fasta reads_qc/illumina_2.fastq.gz > alignments_2.sam
+bwa mem -t "$threads" -a trycycler_medaka.fasta reads_qc/illumina_1.fastq.gz > alignments_1.sam
+bwa mem -t "$threads" -a trycycler_medaka.fasta reads_qc/illumina_2.fastq.gz > alignments_2.sam
 ```
 Then run Polypolish's [insert size filter](https://github.com/rrwick/Polypolish/wiki/Insert-size-filter) to exclude alignments with incongruous insert sizes.
 ```bash
@@ -302,7 +303,8 @@ The expectation is that Polypolish's changes are small (mostly single-bp) and sp
 
 At this point your Trycycler+Medaka+Polypolish assembly may be perfect! However, since Polypolish is conservative, it may have left some errors, e.g. in regions of low Illumina depth. So you should now try other short-read polishing tools to see if they make any changes. I recommend [POLCA](https://github.com/alekseyzimin/masurca) because it has a low chance of introduced errors).
 ```bash
-polca.sh -a trycycler_medaka_polypolish.fasta -r reads_qc/illumina_1.fastq.gz" "reads_qc/illumina_2.fastq.gz -t 16
+threads=16
+polca.sh -a trycycler_medaka_polypolish.fasta -r reads_qc/illumina_1.fastq.gz" "reads_qc/illumina_2.fastq.gz -t "$threads"
 seqtk seq trycycler_medaka_polypolish.fasta.PolcaCorrected.fa | paste - - | sort | tr '\t' '\n' > trycycler_medaka_polypolish_polca.fasta  # remove newlines from sequence and restore contig order
 rm *PolcaCorrected.fa *.amb *.ann *.bai *.bam *.batches *.bwt *.fai *.names *.pac *.report *.sa *.sam *.success *.vcf
 ```
