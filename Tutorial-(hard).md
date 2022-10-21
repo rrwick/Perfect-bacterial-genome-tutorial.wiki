@@ -86,7 +86,7 @@ Polypolish is a very safe polisher, i.e. it's unlikely to introduce any errors d
 
 At this point your Trycycler+Medaka+Polypolish assembly may be perfect! However, since Polypolish is conservative, it may have left some errors, e.g. in regions of low Illumina depth. So you should now try other short-read polishing tools to see if they make any changes. I recommend [POLCA](https://github.com/alekseyzimin/masurca) (because it has a low chance of introduced errors) and [FMLRC2](https://github.com/HudsonAlpha/fmlrc2) (because it can sometimes fix errors other tools cannot). [ntEdit](https://github.com/bcgsc/ntEdit), [HyPo](https://github.com/kensung-lab/hypo) and [NextPolish](https://github.com/Nextomics/NextPolish) might also be worth a try, see the [Polypolish paper](https://doi.org/10.1371/journal.pcbi.1009802) for more details on these tools.
 
-However, do NOT assume any changes made in this step are necessarily improvements. Rather, interpret them as hypotheses. Each changed region of the genome should be manually examined in IGV (both before and after the change) so you can decide whether or not you believe it. There can be tough cases which may take some detective work!
+However, do NOT assume any changes made in this step are necessarily improvements. Rather, interpret them as hypotheses. Each changed region of the genome should be [[manually examined in IGV|Checking differences in IGV]] so you can decide whether or not you believe it. There can be tough cases which may take some detective work!
 
 
 
