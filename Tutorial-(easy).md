@@ -183,7 +183,7 @@ trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_0
 ```
 My second attempt result in this error:
 ```
-Error: some pairwise indels are greater than the maximum allowed value of 1000. Please remove offending sequences or raise the --max_indel_size threshold and try again.
+Error: some pairwise worst-1kbp identities are below the minimum allowed value of 25.0%. Please remove offending sequences or lower the --min_1kbp_identity threshold and try again.
 ```
 In this case, `G_contig_2` aligned poorly to other contigs, indicating that it has some big errors. I'll exclude this one and try once more.
 ```bash
