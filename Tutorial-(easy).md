@@ -197,8 +197,9 @@ Now let's reconcile cluster 2.
 ```bash
 trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_002
 ```
-This command immediately fails because one contig (`J_contig_1`) is twice as long as the rest. Let's exclude that one and try again.
+This command immediately fails because two contigs (`D_contig_3` and `J_contig_1`) are twice as long as the rest. Let's exclude them and try again.
 ```bash
+mv trycycler/cluster_002/1_contigs/D_contig_3.fasta trycycler/cluster_002/1_contigs/D_contig_3.fasta.bad
 mv trycycler/cluster_002/1_contigs/J_contig_1.fasta trycycler/cluster_002/1_contigs/J_contig_1.fasta.bad
 trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_002
 ```
