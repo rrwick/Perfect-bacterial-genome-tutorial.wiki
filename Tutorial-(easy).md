@@ -185,9 +185,10 @@ My second attempt result in this error:
 ```
 Error: some pairwise worst-1kbp identities are below the minimum allowed value of 25.0%. Please remove offending sequences or lower the --min_1kbp_identity threshold and try again.
 ```
-In this case, `G_contig_2` aligned poorly to other contigs, indicating that it has some big errors. I'll exclude this one and try once more.
+In this case, `G_contig_1` and `I_Utg454` aligned poorly to other contigs, indicating that they have some big errors. I'll exclude these two and try once more.
 ```bash
-mv trycycler/cluster_001/1_contigs/G_contig_2.fasta trycycler/cluster_001/1_contigs/G_contig_2.fasta.bad
+mv trycycler/cluster_001/1_contigs/G_contig_1.fasta trycycler/cluster_001/1_contigs/G_contig_1.fasta.bad
+mv trycycler/cluster_001/1_contigs/I_Utg454.fasta trycycler/cluster_001/1_contigs/I_Utg454.fasta.bad
 trycycler reconcile --reads reads_qc/ont.fastq --cluster_dir trycycler/cluster_001
 ```
 This time the command completed without error, so we're done reconciling cluster 1!
