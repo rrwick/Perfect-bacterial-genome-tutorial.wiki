@@ -21,7 +21,7 @@ What do I mean by 'good' and how good must your reads be? In order to get a _per
 
 ## Software
 
-You'll need a lot of command-line tools installed to do this tutorial, and as every bioinformatician knows, installing software can often be the hardest part! Here's a list of what you'll need, but I won't provide detailed installation instructions – you'll need to consult each tool's documentation. A lot of these are available on [Bioconda](https://bioconda.github.io) and/or [Homebrew](https://brew.sh), which can make installation much easier.
+You'll need a lot of command-line tools installed to do this tutorial, and here's a list of what you'll need:
 
 * Read alignment: [minimap2](https://github.com/lh3/minimap2), [BWA](https://github.com/lh3/bwa) and [Samtools](http://www.htslib.org)
 * Read QC: [Filtlong](https://github.com/rrwick/Filtlong) and [fastp](https://github.com/OpenGene/fastp)
@@ -40,11 +40,16 @@ You'll need a lot of command-line tools installed to do this tutorial, and as ev
 * A phylogeny-viewer, such as [FigTree](http://tree.bio.ed.ac.uk/software/figtree)
 * Optional tools for reference-free assembly assessment: [ALE](https://github.com/sc932/ALE) and [Prodigal](https://github.com/hyattpd/Prodigal)
 
+As every bioinformatician knows, installing software can often be the hardest part! I usually install tools in one of the following ways:
+
+* Download a pre-compiled binary. This is a great option if the tool provides a ready-to-use executable file appropriate for your OS and CPU. You can often find these in the 'Releases' section of the tool's GitHub page. I then copy the executable file to a location in my PATH variable (e.g. `~/.local/bin`) so it's easy to run.
+* Use a package/environment manager, e.g. [apt](https://ubuntu.com/server/docs/package-management) (Ubuntu), [Homebrew](https://brew.sh) (Mac) and [conda](https://docs.conda.io/)/[Bioconda](https://bioconda.github.io) (all platforms). This is an easy option, assuming your tool is available on that platform. Conda is also good for organising software installations, e.g. you could make a conda environment called `assembly` with all of this tutorial's tools.
+* Build from source. This approach is sometimes hard, especially for tools with lots of dependencies. I usually only resort to this when the above options don't work or when I need the very latest version of a tool.
 
 
 
 ## Hardware and OS
 
-Since bacterial genomes are small, none of the steps in this tutorial require a high-spec computer. I was able to do the entire process on my MacBook (M1 Pro, 10 CPU cores), where it took about 1.5 hours and used about 4 GB of RAM. However, some of the steps can take advantage of many threads (e.g. read alignment) or can be run simultaneously (e.g. assemblies for Trycycler), so if you have access to a large server with lots of CPUs, it will be faster!
+Since bacterial genomes are small, none of the steps in this tutorial require a high-spec computer. I was able to do the entire process on my MacBook (M1 Pro, 10 CPU cores), where it took about 1.5 hours and used about 4 GB of RAM. However, some of the steps can take advantage of many threads (e.g. read alignment) or can be run simultaneously (e.g. assemblies for Trycycler), so if you have access to a large server with lots of CPUs, it will be faster.
 
-Regarding CPU type and OS, an x86 Linux machine will probably be easiest for software installation (generally true in bioinformatics). An older x86 Mac is probably not too bad either. Newer Apple-silicon Macs are very fast, but some pieces of software will take troubleshooting to install. I did manage to get the entire tutorial working on my M1 MacBook, but I had to read GitHub issues and edit makefiles (e.g. [Flye issue 386](https://github.com/fenderglass/Flye/issues/386)). Hopefully this will get easier as tools are updated with Apple-silicon Macs in mind. I haven't tried this tutorial on Windows, but I presume that it would work via the [Windows Subsystem for Linux (WSL)](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux).
+Regarding CPU type and OS, an x86 Linux machine will probably be easiest for software installation (generally true in bioinformatics). An older x86 Mac is also a good option. The tutorial is possible on newer Apple-silicon Macs, but some pieces of software will take troubleshooting to install – hopefully this will get easier as tools are updated with better Apple silicon support. I haven't tried this tutorial on Windows, but I presume that it would work via the [Windows Subsystem for Linux (WSL)](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux).
