@@ -39,3 +39,10 @@ You'll need a lot of command-line tools installed to do this tutorial, and as ev
   * Command-line editors like [Vim](https://www.vim.org) and [Emacs](https://www.gnu.org/software/emacs) are also appropriate.
 * A phylogeny-viewer, such as [FigTree](http://tree.bio.ed.ac.uk/software/figtree)
 * Optional tools for reference-free assembly assessment: [ALE](https://github.com/sc932/ALE) and [Prodigal](https://github.com/hyattpd/Prodigal)
+
+
+
+
+## Hardware
+
+Since bacterial genomes are small, none of the steps in this tutorial require a high-spec computer. I was able to do the entire process on my MacBook (M1 Pro, 10 CPU cores), where it took about 1.5 hours and used about 4 GB of RAM. However, some of the steps can take advantage of many threads (e.g. read alignment) or can be run simultaneously (e.g. assemblies for Trycycler), so if you have access to a large server with lots of CPUs, it will be faster! Also, some of the software installation can be challenging on an Apple-silicon Mac (e.g. M1, M2, etc), so using an x86 Linux machine will probably be easier (generally true in bioinformatics).
