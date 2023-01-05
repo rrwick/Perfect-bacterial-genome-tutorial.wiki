@@ -43,6 +43,8 @@ You'll need a lot of command-line tools installed to do this tutorial, and as ev
 
 
 
-## Hardware
+## Hardware and OS
 
-Since bacterial genomes are small, none of the steps in this tutorial require a high-spec computer. I was able to do the entire process on my MacBook (M1 Pro, 10 CPU cores), where it took about 1.5 hours and used about 4 GB of RAM. However, some of the steps can take advantage of many threads (e.g. read alignment) or can be run simultaneously (e.g. assemblies for Trycycler), so if you have access to a large server with lots of CPUs, it will be faster! Also, some of the software installation can be challenging on an Apple-silicon Mac (e.g. M1, M2, etc), so using an x86 Linux machine will probably be easier (generally true in bioinformatics).
+Since bacterial genomes are small, none of the steps in this tutorial require a high-spec computer. I was able to do the entire process on my MacBook (M1 Pro, 10 CPU cores), where it took about 1.5 hours and used about 4 GB of RAM. However, some of the steps can take advantage of many threads (e.g. read alignment) or can be run simultaneously (e.g. assemblies for Trycycler), so if you have access to a large server with lots of CPUs, it will be faster!
+
+Regarding CPU type and OS, an x86 Linux machine will probably be easiest for software installation (generally true in bioinformatics). An older x86 Mac is probably not too bad either. Newer Apple-silicon Macs are very fast, but some pieces of software will take troubleshooting to install. I did manage to get the entire tutorial working on my M1 MacBook, but I had to read GitHub issues and edit makefiles (e.g. [Flye issue 386](https://github.com/fenderglass/Flye/issues/386)). Hopefully this will get easier as tools are updated with Apple-silicon Macs in mind. I haven't tried this tutorial on Windows, but I presume that it would work via the [Windows Subsystem for Linux (WSL)](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux).
