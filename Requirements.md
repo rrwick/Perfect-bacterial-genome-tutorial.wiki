@@ -15,7 +15,7 @@ Can you follow the logic and understand that command? It takes the contents of a
 
 You'll need a good hybrid read set of both Illumina and ONT reads to assemble. Visit the [[Sample data]] page to download suitable _S. aureus_ data. The [[easy|Tutorial (easy)]] and [[medium|Tutorial (medium)]] versions of the tutorial assume that you are using the R10.4 and Illumina reads from this sample data set. The [[hard|Tutorial (hard)]] version is more general and can be done with any good read set.
 
-What do I mean by 'good' and how good must your reads be? In order to get a _perfect_ bacterial genome assembly, your reads should be deep: ideally 200× or more for both Illumina and ONT. And your ONT reads should be long (ideally an N50 of 15 kbp or more). If your data doesn't meet this high standard, you can certainly still follow the tutorial, but it might be harder, and you might not be able to assemble your genome to zero-error perfection.
+What do I mean by 'good'? In order to get a _perfect_ bacterial genome assembly, your reads should be deep: ideally 200× or more for both Illumina and ONT. And your ONT reads should be long (ideally an N50 of 15 kbp or more). If your data doesn't meet this high standard, you can certainly still follow the tutorial, but it might be harder, and you might not be able to assemble your genome to zero-error perfection.
 
 
 
