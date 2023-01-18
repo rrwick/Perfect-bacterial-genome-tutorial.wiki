@@ -36,10 +36,7 @@ The [[hard tutorial|Tutorial (hard)]] is more flexible: you can use different lo
 
 ## NCBI
 
-In case the figshare links aren't working, the sample data is also hosted here on figshare:
-
-
-The same files are also available on NCBI:
+In case the figshare links aren't working, the sample data is also available on NCBI:
 * [Reference assembly](https://www.ncbi.nlm.nih.gov/assembly/GCF_000144955.2)
 * [Illumina reads](https://trace.ncbi.nlm.nih.gov/Traces/index.html?run=SRR21386014)
 * ONT R10.4 reads: [raw](https://trace.ncbi.nlm.nih.gov/Traces/index.html?run=SRR21386013), [basecalled](https://trace.ncbi.nlm.nih.gov/Traces/index.html?run=SRR21386012)
