@@ -1,9 +1,11 @@
 ## _S. aureus_ JKD6159
 
 The sample data for this tutorial is from the _S. aureus_ JKD6159 genome. This genome contains a 2.8 Mbp chromosome and 21 kbp plasmid. Read more about it here:
-* [Complete Genome Sequence of _Staphylococcus aureus_ Strain JKD6159, a Unique Australian Clone of ST93-IV Community Methicillin-Resistant _Staphylococcus aureus_](https://journals.asm.org/doi/10.1128/JB.00878-10)
-* [Complete Bypass of Restriction Systems for Major _Staphylococcus aureus_ Lineages](https://journals.asm.org/doi/10.1128/mBio.00308-15)
+* [Chua K, Seemann T, Harrison PF, Davies JK, Coutts SJ, Chen H, Haring V, Moore R, Howden BP, Stinear TP. Complete Genome Sequence of _Staphylococcus aureus_ Strain JKD6159, a Unique Australian Clone of ST93-IV Community Methicillin-Resistant _Staphylococcus aureus_. Journal of Bacteriology. 2010. doi:doi.org/10.1128/JB.00878-10.](https://doi.org/10.1128/JB.00878-10)
+* [Monk IR, Tree JJ, Howden BP, Stinear TP, Foster TJ. Complete Bypass of Restriction Systems for Major _Staphylococcus aureus_ Lineages. mBio. 2015. doi:10.1128/mBio.00308-15.](https://doi.org/10.1128/mBio.00308-15)
 
+If you use this sample data in your research, please cite this genome announcement:
+* [Wick RR, Judd LM, Monk IR, Seemann T, Stinear TP. Improved Genome Sequence of Australian Methicillin-Resistant _Staphylococcus aureus_ Strain JKD6159. Microbiology Resource Announcements. 2023. doi: 10.1128/mra.01129-22.](https://doi.org/10.1128/mra.01129-22)
 
 
 
