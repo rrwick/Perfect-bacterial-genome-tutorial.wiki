@@ -29,10 +29,7 @@ Polypolish always improved accuracy, reaching ~Q60 (~3 errors per genome) for R9
 * These results are from just one genome, and a lot of factors can influence the results:
   * number/size of homopolymers
   * methylation (and whether it's in the basecaller training set)
-  * Illumina prep type.
+  * Illumina prep type. These were Nextera XT reads, which has variable read depth. So even though the mean read depth might be 100×, there are still regions with less than 10× depth (see IGV example). I expect TruSeq or Nextera Flex reads would perform better at lower depths.
 * I expect other genomes would show a similar pattern, but the specific accuracies and depths might differ.
-* ONT depth is very important for accuracy up to ~50× depth, after which more read don't help much. However, this is only regarding sequence accuracy, so I still recommend aiming high (e.g. 200× depth) because it can assist with the Trycycler assembly stage (not tested here).
-* Illumina depth was also important, but there were Nextera XT reads, which has variable read depth. So even though the mean read depth might be 100×, there are still regions with less than 10× depth. I suspect this is why high Illumina read depth helped here - the benefit was coming from regions of relative low depth. So I expect TruSeq or Nextera Flex reads to plateau at lower depths.
-* Perfection is possible, especially with R10.4 reads, but not a given. Even at high depths, R10.4+Illumina assemblies still contained an error.
-
-
+* Important general conclusion: Illumina-polishing can fix most but not all errors. Mainly due to repeats. So if you want a _perfect_ genome, you'll need to get your assembly accuracy pretty good (ideally ~Q50) _before_ Illumina polishing. Don't assume Illumina polishing can take a lower-quality (e.g. Q40) assembly to reach perfection.
+* Perfection is possible, especially with a good (e.g. Q50) ONT-only assembly, but not a given. Even at high depths, R10.4+Illumina assemblies still contained an error. I still think manual curation is required if you really want a perfect assembly.
