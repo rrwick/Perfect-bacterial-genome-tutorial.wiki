@@ -16,16 +16,19 @@ If you are interested in the full methods (all the commands I ran), I put them o
 
 For the Flye ONT-only assemblies, accuracy was best at ~50× depth, getting worse with higher depths (especially with R9.4.1 reads). I don't know what caused this odd effect, but it was gone after Medaka polishing. Medaka always improved accuracy regardless of depth, with Flye+Medaka ONT-only assemblies reaching ~Q40 for R9.4.1 and ~Q49 for R10.4.
 
-Polypolish always improved accuracy, reaching ~Q60 (~3 errors per genome) for R9.4.1 and ~Q70 (~0.25 errors per genome) for R10.4. POLCA almost always improved the accuracy of R9.4.1 assemblies, reaching ~Q65 (~1 error per genome). For R10.4 assemblies, the effect of POLCA was dependent on read depth, with low-depth (<100×) assemblies typically getting worse and high-depth (>100×) assemblies often getting better, reaching ~Q75 (~0.1 errors per genome).
+Polypolish always improved accuracy, reaching ~Q60 (~3 errors per chromosome) for R9.4.1 and ~Q70 (~0.25 errors per chromosome) for R10.4. POLCA almost always improved the accuracy of R9.4.1 assemblies, reaching ~Q65 (~1 error per chromosome). For R10.4 assemblies, the effect of POLCA was dependent on read depth, with low-depth (<100×) assemblies typically getting worse and high-depth (>100×) assemblies often getting better, reaching ~Q75 (~0.1 errors per chromosome).
 
 
 
 ## Conclusions
 
-* These results are from just one genome, and a lot of factors can influence the results:
-  * number/size of homopolymers
-  * methylation (and whether it's in the basecaller training set)
-  * Illumina prep type. These were Nextera XT reads, which has variable read depth. So even though the mean read depth might be 100×, there are still regions with less than 10× depth (see IGV example). I expect TruSeq or Nextera Flex reads would perform better at lower depths.
-* I expect other genomes would show a similar pattern, but the specific accuracies and depths might differ.
-* Important general conclusion: Illumina-polishing can fix most but not all errors. Mainly due to repeats. So if you want a _perfect_ genome, you'll need to get your assembly accuracy pretty good (ideally ~Q50) _before_ Illumina polishing. Don't assume Illumina polishing can take a lower-quality (e.g. Q40) assembly to reach perfection.
+Keep in mind that these results are just from a single genome, and many factors can influence the results:
+* The number/size of homopolymers in the genome will influence ONT-only accuracy.
+* DNA modifications can also influence ONT-only accuracy, especially if the particular modifications/motifs were not present in the ONT basecaller's training set. I would therefore expect commonly sequenced species (e.g. _E. coli_) to do better than unusual species, on average.
+* The Illumina library preparation will influence how well short-read polishing works, especially at low depths. The Illumina reads used here were from a Nextera XT prep, which has more variable read depth, so even when the overall read depth is high, there are still regions with low depth (see [[IGV example 1|Checking-differences-in-IGV#example-1]]). I expect TruSeq or Illumina DNA Prep (a.k.a. Nextera Flex) reads would perform better than Nextera XT reads at lower depths.
+* The number of repeats in the genome will also influence short-read polishing. Highly-repetitive genomes (e.g. _Shigella_) are harder to polish with short reads.
+
+An important general conclusion is that Illumina-polishing can fix most but not all errors in an assembly. So if you want a perfect genome, you'll need to get your assembly accuracy pretty good (ideally ~Q50) before Illumina polishing. Don't assume Illumina polishing can take a lower-quality (e.g. Q40) assembly to perfection.
+
+
 * Perfection is possible, especially with a good (e.g. Q50) ONT-only assembly, but not a given. Even at high depths, R10.4+Illumina assemblies still contained an error. I still think manual curation is required if you really want a perfect assembly.
