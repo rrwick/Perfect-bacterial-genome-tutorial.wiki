@@ -1,4 +1,4 @@
-To test the accuracy of our [[automated assembly]] approach, we performed Flye+Medaka+Polypolish+POLCA assemblies on the _S. aureus_ JKD6159 chromosome (from the [[sample data]] genome) using randomly subsampled reads at various read depths.
+To test the accuracy of our [[automated assembly]] approach, we performed Flye+Medaka+Polypolish+POLCA assemblies on the _S. aureus_ JKD6159 chromosome (from the [[sample data]]) using randomly subsampled reads at various read depths.
 
 
 
