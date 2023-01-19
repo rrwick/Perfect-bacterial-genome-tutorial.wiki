@@ -4,7 +4,7 @@ This tutorial is the companion to our paper: [Wick RR, Judd LM, Holt KE. Assembl
 
 It provides sample data and detailed instructions so you can try the paper's assembly method for yourself. This tutorial is _not_ a general purpose guide to bacterial genome assembly. Rather, it assumes that you want the very best possible assembly (ideally zero errors) and are willing to put in extra time/effort for this level of accuracy.
 
-For an example genome where we followed this method, see: [Wick RR, Judd LM, Monk IR, Seemann T, Stinear TP. Improved Genome Sequence of Australian Methicillin-Resistant _Staphylococcus aureus_ Strain JKD6159. Microbiology Resource Announcements. 2023. doi: 10.1128/mra.01129-22.](https://doi.org/10.1128/mra.01129-22)
+For an example genome where we followed this method (and the source of the [[sample data]]), see: [Wick RR, Judd LM, Monk IR, Seemann T, Stinear TP. Improved Genome Sequence of Australian Methicillin-Resistant _Staphylococcus aureus_ Strain JKD6159. Microbiology Resource Announcements. 2023. doi: 10.1128/mra.01129-22.](https://doi.org/10.1128/mra.01129-22)
 
 Before you begin, check out the [[Requirements]] and [[Sample data]] pages to make sure that you have everything you need.
 
