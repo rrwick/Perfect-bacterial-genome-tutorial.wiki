@@ -245,7 +245,7 @@ So the same results as Flye+Medaka. Due to it being in an inexact repeat, Polypo
 
 # R9.4.1+Illumina assembly and assessment
 
-These methods follow mostly the same procedure as the R10.4+Illumina described above.
+These methods follow mostly the same procedure as the R10.4+Illumina analysis described above.
 
 
 ## Preparing the Nanopore reads
@@ -266,7 +266,7 @@ This read set had 77880 reads and 1613880227 bp, which equates to 573x depth ove
 
 ## Preparing the Illumina reads
 
-I already did this for the R10.4-accuracy-vs-depth analysis, so I'll just take those reads:
+I already did this for the R10.4+Illumina analysis, so I just took those reads:
 ```bash
 cd /home/ubuntu/Perfect_bacterial_genome_paper/accuracy_vs_depth/R9.4.1
 cp ../accuracy_vs_depth_R10.4/illumina_*.fastq .
@@ -294,7 +294,7 @@ while depth_sqrt < 16:
 print(' '.join(read_counts))
 ```
 
-Since I'm using the same Illumina reads as in the R10.4-accuracy-vs-depth analysis, I can use the same Illumina read counts I used there.
+Since I used the same Illumina reads as in the R10.4-accuracy-vs-depth analysis, I used the same Illumina read counts I used there.
 
 
 
@@ -368,10 +368,8 @@ for i in {1..320}; do
 done
 ```
 
-Some notes:
-* For the `seqtk sample` command, I use the read count as the seed. This makes the result reproducible but also avoids the overlap that would occur if I used the same seed for each subset.
-* The `get_chromosome.py` script requires an exact match for the starting sequence, which isn't very robust. However, I only encountered one `starting sequence in neither strand` error (at 008.1225 depth), and in that case I ran the `get_chromosome.py` script again but with `ATGTCGGAAAAGAAATTTGGGAAAAAGTGCTTGAAATTGCTCAA` (Ax5 -> Ax4).
-* I used a buffer of 5 kbp for the min/max size with the `get_chromosome.py` script. While this seems strict, it was to exclude any misassemblies, and the correctly assembled contigs fell right in the middle of this range, so I don't think it's a problem.
+One note:
+* I encountered a single assembly (at 008.1225 depth) where the `get_chromosome.py` script failed to find an exact match for the starting sequence. In that case I ran the `get_chromosome.py` script again but with `ATGTCGGAAAAGAAATTTGGGAAAAAGTGCTTGAAATTGCTCAA` (Ax5 -> Ax4).
 
 
 
