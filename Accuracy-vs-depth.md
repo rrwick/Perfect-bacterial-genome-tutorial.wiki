@@ -23,12 +23,10 @@ Polypolish always improved accuracy, reaching ~Q60 (~3 errors per chromosome) fo
 ## Conclusions
 
 Keep in mind that these results are just from a single genome, and many factors can influence the results:
+* This genome was reasonably easy to assemble, and I used chromosome-only read sets to make assembly even easier. This meant that the Flye assemblies were all successful given sufficient read depth. More complex genomes (with many/large repeats, plasmids, heterogeneity, etc.) can make assembly much more challenging, which is why this tutorial uses a non-automated Trycycler approach for maximum completeness and accuracy.
 * The number/size of homopolymers in the genome will influence ONT-only accuracy.
 * DNA modifications can also influence ONT-only accuracy, especially if the particular modifications/motifs were not present in the ONT basecaller's training set. I would therefore expect commonly sequenced species (e.g. _E. coli_) to do better than unusual species, on average.
 * The Illumina library preparation will influence how well short-read polishing works, especially at low depths. The Illumina reads used here were from a Nextera XT prep, which has more variable read depth, so even when the overall read depth is high, there are still regions with low depth (see [[IGV example 1|Checking-differences-in-IGV#example-1]]). I expect TruSeq or Illumina DNA Prep (a.k.a. Nextera Flex) reads would perform better than Nextera XT reads at lower depths.
 * The number of repeats in the genome will also influence short-read polishing. Highly-repetitive genomes (e.g. _Shigella_) are harder to polish with short reads.
 
-An important general conclusion is that Illumina-polishing can fix most but not all errors in an assembly. So if you want a perfect genome, you'll need to get your assembly accuracy pretty good (ideally ~Q50) before Illumina polishing. Don't assume Illumina polishing can take a lower-quality (e.g. Q40) assembly to perfection.
-
-
-* Perfection is possible, especially with a good (e.g. Q50) ONT-only assembly, but not a given. Even at high depths, R10.4+Illumina assemblies still contained an error. I still think manual curation is required if you really want a perfect assembly.
+An important general conclusion is that Illumina-polishing can fix most but not all errors in an assembly. So you ideally want your assembly in pretty good shape (~Q50) before Illumina polishing. Don't assume Illumina polishing can take a lower-quality (e.g. ~Q40) assembly to perfection.
