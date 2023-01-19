@@ -1,14 +1,10 @@
-To test the accuracy of our [[automated assembly]] approach, we performed Flye+Medaka+Polypolish+POLCA assemblies on the _S. aureus_ JKD6159 chromosome (from the [[sample data]]) using randomly subsampled reads at various read depths.
+To test the accuracy of our [[automated assembly]] approach, I performed Flye+Medaka+Polypolish+POLCA assemblies on the _S. aureus_ JKD6159 chromosome (from the [[sample data]]) using randomly subsampled reads at various read depths.
 
 
 
 ## Method
 
-* Same read depth for both types
-* Used chromosome-only reads to make assembly easier.
-* Check accuracy at each stage
-* Wrote a `get_chromosome.py` script to extract a chromosome from a Flye assembly and rotate it to a consistent starting position.
-* Wrote an `assess_assembly.py` script to align to the ground-truth chromosome sequence (our manually curated assembly).
+Briefly, I took the reads from the chromosome (excluding plasmid reads to simplify assembly) and randomly subsampled them to various depths. ONT and Illumina reads were subsampled to the same depth, e.g. the 100× assembly is 100× ONT plus 100× Illumina. I then ran Flye, Medaka, Polypolish and POLCA on the resulting read sets. To test the accuracy at each stage of the process, I used a custom script (`get_chromosome.py`) to extract a chromosome from a Flye assembly and rotate it to a consistent starting position. Another script (`assess_assembly.py`) then aligned the assembled chromosome to the ground-truth chromosome sequence (from our [manually curated assembly](https://www.ncbi.nlm.nih.gov/assembly/GCF_000144955.2)).
 
 If you are interested in the full methods (all the commands I ran), I put them on a separate wiki page here:<br>[[Accuracy vs depth: methods]]
 
