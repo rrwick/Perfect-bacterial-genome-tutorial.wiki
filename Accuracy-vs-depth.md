@@ -10,6 +10,9 @@ To test the accuracy of our [[automated assembly]] approach, we performed Flye+M
 * Wrote a `get_chromosome.py` script to extract a chromosome from a Flye assembly and rotate it to a consistent starting position.
 * Wrote an `assess_assembly.py` script to align to the ground-truth chromosome sequence (our manually curated assembly).
 
+If you are interested in the full methods (all the commands I ran), I put them on a separate wiki page here: [[Accuracy vs depth: methods]]
+
+
 
 ## Results
 
