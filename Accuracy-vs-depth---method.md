@@ -245,20 +245,21 @@ So the same results as Flye+Medaka. Due to it being in an inexact repeat, Polypo
 
 # R9.4.1+Illumina assembly and assessment
 
+These methods follow mostly the same procedure as the R10.4+Illumina described above.
+
+
 ## Preparing the Nanopore reads
 
-To keep things simple, I will only use the chromosome for this test:
 ```bash
 cd /home/ubuntu/Perfect_bacterial_genome_paper/accuracy_vs_depth/R9.4.1
 head -n2 ../S_aureus_JKD6159.fasta > reference.fasta
 ```
 
-And I'll use the reads that Trycycler assigned to the chromosome, so the assemblies won't have the plasmid or circular phage:
 ```bash
 cd /home/ubuntu/Perfect_bacterial_genome_paper/accuracy_vs_depth/R9.4.1
 cp ../S_aureus_JKD6159_assembly_R9.4.1/trycycler/cluster_001/4_reads.fastq nanopore.fastq
 ```
-This read set has 77880 reads and 1613880227 bp, which equates to 573x depth over the 2818670 bp chromosome.
+This read set had 77880 reads and 1613880227 bp, which equates to 573x depth over the 2818670 bp chromosome.
 
 
 
