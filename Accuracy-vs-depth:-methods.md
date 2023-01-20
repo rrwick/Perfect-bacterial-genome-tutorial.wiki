@@ -92,6 +92,8 @@ while depth_sqrt < 16:
 print(' '.join(read_pair_counts))
 ```
 
+I used a square-root scale because a linear scale wouldn't show enough of the interesting low-depth region, while a log-transform would be too extreme. A square-root transform is nicely intermediate between linear and log.
+
 Note that these read counts weren't _exactly_ the target depth, because they have a wide length distribution and are randomly selected. E.g. the 24648-read subset might have ended up being a bit bigger (in bases) than the 24879-read subset. But they should have given a reasonably even distribution over the 0-256x depth range.
 
 
