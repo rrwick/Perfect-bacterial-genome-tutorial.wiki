@@ -4,7 +4,7 @@ To test the accuracy of our [[automated assembly]] approach, I performed Flye+Me
 
 ## Method
 
-Briefly, I took the reads from the chromosome (excluding plasmid reads to simplify assembly and processing) and randomly subsampled them to various depths. ONT and Illumina reads were subsampled to the same depth, e.g. the 100× assembly is 100× ONT plus 100× Illumina. I then ran Flye, Medaka, Polypolish and POLCA on the resulting read sets. To test the accuracy at each stage of the process, I used a custom script ([`get_chromosome.py`](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/scripts/get_chromosome.py)) to extract a chromosome from a Flye assembly and rotate it to a consistent starting position. Another script ([`assess_assembly.py`](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/scripts/assess_assembly.py)) then aligned the assembled chromosome to the ground-truth chromosome sequence (from our [manually curated assembly](https://www.ncbi.nlm.nih.gov/assembly/GCF_000144955.2)).
+Briefly, I took the reads from the chromosome (excluding plasmid reads to simplify assembly and processing) and randomly subsampled them to various depths. ONT and Illumina reads were subsampled to the same depth, e.g. the 100× assembly is 100× ONT plus 100× Illumina. I then ran Flye, Medaka, Polypolish and POLCA on the resulting read sets. I used a custom script ([`get_chromosome.py`](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/scripts/get_chromosome.py)) to extract the chromosomal contig from the assembly and rotate it to a consistent starting position. Another script ([`assess_assembly.py`](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/scripts/assess_assembly.py)) then aligned the assembled chromosome to the ground-truth chromosome sequence (from our [manually curated assembly](https://www.ncbi.nlm.nih.gov/assembly/GCF_000144955.2)).
 
 If you are interested in the full methods (all the commands I ran), I put them on a separate wiki page:<br>[[Accuracy vs depth: methods]]
 
@@ -18,6 +18,8 @@ For the Flye ONT-only assemblies, accuracy was best at ~50× depth, getting wors
 
 Polypolish always improved accuracy, reaching ~Q60 (~3 errors per chromosome) for R9.4.1 and ~Q70 (~0.25 errors per chromosome) for R10.4. POLCA almost always improved the accuracy of R9.4.1 assemblies, reaching ~Q65 (~1 error per chromosome). For R10.4 assemblies, the effect of POLCA was dependent on read depth, with low-depth (<100×) assemblies typically getting worse and high-depth (>100×) assemblies often getting better, reaching ~Q75 (~0.1 errors per chromosome).
 
+As a comparison, my Trycycler-based (not automated) ONT-only assemblies using the full ONT read set (~600× depth) did considerably better than the automated approach: R9.4.1 Trycycler had 217 errors (Q41.1), R9.4.1 Trycycler+Medaka had 48 errors (Q47.7), R10.4 Trycycler had 41 errors (Q48.4) and R10.4 Trycycler+Medaka had 26 errors (Q50.4).
+
 
 
 ## Conclusions
@@ -29,4 +31,4 @@ Keep in mind that these results are just from a single genome, and many factors 
 * The Illumina library preparation will influence how well short-read polishing works, especially at low depths. The Illumina reads used here were from a Nextera XT prep, which has more variable read depth, so even when the overall read depth is high, there are still regions with low depth (see [[IGV example 1|Checking-differences-in-IGV#example-1]]). I expect TruSeq or Illumina DNA Prep (a.k.a. Nextera Flex) reads would perform better than Nextera XT reads at lower depths.
 * The number of repeats in the genome will also influence short-read polishing. Highly-repetitive genomes (e.g. _Shigella_) are harder to polish with short reads.
 
-An important general conclusion is that Illumina-polishing can fix most but not all errors in an assembly. So you ideally want your assembly in pretty good shape (~Q50) before Illumina polishing. Don't assume Illumina polishing can take a lower-quality (e.g. ~Q40) assembly to perfection.
+An important general conclusion is that Illumina-polishing can fix most but not all errors in an assembly. So you ideally want your assembly in pretty good shape (~Q50) before Illumina polishing. Don't assume Illumina polishing can take a lower-quality (e.g. ~Q40) assembly to perfection. This is another reason to prefer Trycycler-based assemblies when striving for perfection: fewer errors in the ONT-only assembly that need short-read polishing to fix.
