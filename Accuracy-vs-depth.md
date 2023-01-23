@@ -22,7 +22,7 @@ As a comparison, my Trycycler-based (not automated) ONT-only assemblies using th
 
 
 
-## Conclusions
+## Discussion and conclusions
 
 Keep in mind that these results are just from a single genome, and many factors can influence the results:
 * These chromosome-only read sets were reasonably easy to assemble, so the Flye assemblies were all successful given sufficient read depth. More complex genomes (with many repeats, large repeats, many plasmids, heterogeneity, etc.) can be more challenging to assemble, which is why [[the tutorial|Home]] uses a non-automated Trycycler approach for maximum completeness and accuracy.
