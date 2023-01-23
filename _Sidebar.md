@@ -10,7 +10,7 @@
   * [[Comparing assemblies]]
   * [[Checking differences in IGV]]
   * [[Automated assembly]]
-  * [[Accuracy vs depth]]
+    * [[Accuracy vs depth]]
   * [[Polishing with Clair3]]
   * [[Assessing quality without a reference]]
   * [[FAQ and miscellaneous tips]]
