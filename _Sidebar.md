@@ -1,6 +1,7 @@
 * [[Home]]
 * [[Requirements]]
 * [[Sample data]]
+  * [[ONT run stats]]
 * Tutorial:
   * [[Easy|Tutorial (easy)]]
   * [[Medium|Tutorial (medium)]]
@@ -9,6 +10,7 @@
   * [[Comparing assemblies]]
   * [[Checking differences in IGV]]
   * [[Automated assembly]]
+  * [[Accuracy vs depth]]
   * [[Polishing with Clair3]]
   * [[Assessing quality without a reference]]
   * [[FAQ and miscellaneous tips]]
