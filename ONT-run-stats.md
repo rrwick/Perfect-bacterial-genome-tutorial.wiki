@@ -21,7 +21,7 @@ A peak in the read-length distribution is visible between 20 and 21 kbp, corresp
 
 ## R10.4
 
-This run was done using a new flowcell, so it generated more reads than the R9.4.1 run. However, since R10.4 pores run at a slower speed than R9.4.1 pores (~250 bp/sec vs ~450 bp/sec), the yield is lower than a run would be on a new R9.4.1 flowcell.
+This run was done using a new flowcell, so it generated more reads than the R9.4.1 run. However, since R10.4 pores run at a slower speed (~250 bp/sec) than R9.4.1 pores (~450 bp/sec), the yield is lower than a run would be on a new R9.4.1 flowcell.
 
 * 1831719 reads
 * 5.59 Gbp of total reads
