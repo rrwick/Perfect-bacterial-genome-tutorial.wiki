@@ -25,3 +25,5 @@ And here is a plot of the identity and length for the reads. Each dot is a read,
 <p align="center"><picture><source srcset="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/R10.4_identity_length-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/R10.4_identity_length.png" alt="R10.4 reads - identity and length" width="80%"></picture></p>
 
 As was the case for the R9.4.1 run, the plasmid peak is present in this run's read-length distribution, though it's a bit harder to see here. There is also a small peak at 43 kbp, corresponding to a phage in this genome which was sometimes present in a separate circular form.
+
+The N50 for the R10.4 was relatively poor (~4.2 kbp), but the high yield (5.6 Gbp) allowed for [[aggressive read QC in the tutorial|Tutorial (easy)#read-qc]] to improve the post-QC N50.
