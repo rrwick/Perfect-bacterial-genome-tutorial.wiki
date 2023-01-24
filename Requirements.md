@@ -43,7 +43,7 @@ You'll need a lot of command-line tools installed to do this tutorial, and here'
 As every bioinformatician knows, installing software can often be the hardest part! I usually install tools in one of the following ways:
 
 * Download a pre-compiled binary. This is a great option if the tool provides a ready-to-use executable file appropriate for your OS and CPU. You can often find these in the 'Releases' section of the tool's GitHub page. I then copy the executable file to a location that's in my `PATH` environment variable (e.g. `~/.local/bin`) so it's easy to run.
-* Use a package/environment manager, e.g. [apt](https://ubuntu.com/server/docs/package-management) (Ubuntu), [Homebrew](https://brew.sh) (Mac) and [conda](https://docs.conda.io/)/[Bioconda](https://bioconda.github.io) (all platforms). This is an easy option, assuming your tool is available on that platform. Conda is also good for organising software installations, e.g. you could make a conda environment called `assembly` with all of this tutorial's tools.
+* Use a package/environment manager, e.g. [apt](https://ubuntu.com/server/docs/package-management) (Ubuntu), [Homebrew](https://brew.sh) (Mac) or [conda](https://docs.conda.io/)/[Bioconda](https://bioconda.github.io) (all platforms). This is an easy option, assuming your tool is available on that platform. Conda is also good for organising software installations, e.g. you could make a conda environment called `assembly` with all of this tutorial's tools.
 * Build from source. This approach is sometimes hard, especially for tools with lots of dependencies. I usually only resort to this when the above options don't work or when I need the very latest version of a tool.
 
 
