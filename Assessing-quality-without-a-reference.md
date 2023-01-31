@@ -4,7 +4,7 @@ A common scenario is at the long-read polishing stage. Imagine you've done a Try
 
 Manually [[checking differences in IGV]] is a thorough way to do this, and it is well-suited to the final stages of short-read polishing, where you want to clean up every last error. However, this is quite laborious, so a more broad-brush-stroke approach is better for simple A-vs-B assembly assessment.
 
-We examined this in the [Polypolish paper](https://doi.org/10.1371/journal.pcbi.1009802) using simulated read sets (see Table S4), and we found that ALE scores was the best predictor if you have short reads, and mean Prodigal length was the best predictor for long-read-only data.
+We examined this in the [Polypolish paper](https://doi.org/10.1371/journal.pcbi.1009802) using simulated read sets (see Table S4), and we found that ALE score was the best predictor if you have short reads, and mean Prodigal length was the best predictor for long-read-only data.
 
 
 
