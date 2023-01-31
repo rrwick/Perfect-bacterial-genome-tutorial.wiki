@@ -23,7 +23,7 @@ And it will produce a file (the assembly filename with `.ale` appended) which co
 
 ## Assessing with Prodigal
 
-If you don't have short reads, then you can run [Prodigal](https://github.com/hyattpd/Prodigal) and calculate the mean length of predicted proteins.
+If you don't have short reads, then you can run [Prodigal](https://github.com/hyattpd/Prodigal) and calculate the mean length of predicted proteins. Larger is better because assembly errors (especially indels) often create stop codons.
 
 To make this easier, we have created the [mean_prodigal_length.sh](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/blob/main/scripts/mean_prodigal_length.sh) script (which you can find in the [scripts directory](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/tree/main/scripts) of this repo). Just give it the assembly like this:
 ```bash
