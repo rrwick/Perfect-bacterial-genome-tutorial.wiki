@@ -49,7 +49,7 @@ As every bioinformatician knows, installing software can often be the hardest pa
 
 ## Conda environment
 
-I tried to make a conda environment with all of the command-line tools listed above, and I nearly succeeded. Grab the [`environment.yml`](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/blob/main/environment.yml) from this repo and then create an environment using this command :
+I tried to make a conda environment with all of the command-line tools listed above, and I nearly succeeded. Grab the [`environment.yml`](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/blob/main/environment.yml) file from this repo and then create an environment using this command :
 ```bash
 conda env create --file environment.yml --name assembly
 ```
