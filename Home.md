@@ -1,6 +1,6 @@
 <p align="center"><picture><source srcset="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/images/logo.png" alt="Logo" width="45%"></picture></p>
 
-This tutorial is the companion to our paper: [Wick RR, Judd LM, Holt KE. Assembling the perfect bacterial genome using Oxford Nanopore and Illumina sequencing. SciELO Preprints. 2022. doi:10.1590/SciELOPreprints.5053.](https://doi.org/10.1590/SciELOPreprints.5053)
+This tutorial is the companion to our paper: [Wick RR, Judd LM, Holt KE. Assembling the perfect bacterial genome using Oxford Nanopore and Illumina sequencing. PLOS Computational Biology. 2023. doi:10.1371/journal.pcbi.1010905.](https://doi.org/10.1371/journal.pcbi.1010905)
 
 It provides sample data and detailed instructions so you can try the paper's assembly method for yourself. This tutorial is _not_ a general purpose guide to bacterial genome assembly. Rather, it assumes that you want the very best possible assembly (ideally zero errors) and are willing to put in extra time/effort for this level of accuracy.
 
