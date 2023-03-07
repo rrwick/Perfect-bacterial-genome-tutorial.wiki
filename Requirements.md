@@ -55,7 +55,7 @@ conda env create --file environment.yml --name assembly
 ```
 (You can substitute [`mamba`](https://github.com/mamba-org/mamba) for `conda` in that command to run it faster.)
 
-A few tools are not included: [NextDenovo](https://github.com/Nextomics/NextDenovo)/[NextPolish](https://github.com/Nextomics/NextPolish), [HyPo](https://github.com/kensung-lab/hypo) and [ALE](https://github.com/sc932/ALE), because these had conflicts with other tools, so you might want to install them separately.
+A few tools are not included: [NextDenovo](https://github.com/Nextomics/NextDenovo)/[NextPolish](https://github.com/Nextomics/NextPolish), [HyPo](https://github.com/kensung-lab/hypo) and [ALE](https://github.com/sc932/ALE), because these had conflicts with other tools, so you might want to install them separately. Also note that there are a few different tools out there named 'ALE', so be sure to grab the correct one!
 
 
 
