@@ -93,3 +93,4 @@ And it will produce results that look something like this:
   * The default is [mappy](https://github.com/lh3/minimap2/tree/master/python), which does affine-gap alignment. However, it's really a local aligner, so if two sequences diverge too much, it may fail to produce a global alignment, in which case the script will prompt you to try edlib instead.
   * The [edlib](https://github.com/Martinsos/edlib) engine does true global alignment, but without affine-gaps, so indel regions can look messier.
 * The output uses 1-based sequence coordinates. I.e. the first base of a 1000-bp contig is position 1 and the last base is position 1000.
+* If you don't care about the human-readable output and just want a total difference count between the two assemblies, you can run it like this: `compare_assemblies.py assembly_1.fasta assembly_2.fasta | grep -o "*" | wc -l`. Note that this counts all single-bp differences, so a 5-bp indel will count as five differences.
