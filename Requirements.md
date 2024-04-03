@@ -57,6 +57,8 @@ conda env create --file environment.yml --name assembly
 
 A few tools are not included: [NextDenovo](https://github.com/Nextomics/NextDenovo)/[NextPolish](https://github.com/Nextomics/NextPolish), [HyPo](https://github.com/kensung-lab/hypo) and [ALE](https://github.com/sc932/ALE), because these had conflicts with other tools, so you might want to install them separately. Also note that there are a few different tools out there named 'ALE', so be sure to grab the correct one!
 
+Also, the [`miniasm_and_minipolish.sh`](https://github.com/rrwick/Minipolish/blob/main/miniasm_and_minipolish.sh) won't be installed by conda, so you might want to download that one yourself, make it executable and put it in an appropriate location (e.g. your conda environment's `bin` directory).
+
 
 
 ## Hardware and OS
