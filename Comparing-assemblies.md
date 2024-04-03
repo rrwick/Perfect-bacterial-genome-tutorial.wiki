@@ -1,6 +1,6 @@
 It is often useful to see the differences between two alternative versions of a genome assembly. In particular, I often need to do this during short-read polishing, e.g. when trying to decide if I approve of a change made by a polisher.
 
-For this, I made the [`compare_assemblies.py`](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/blob/main/scripts/compare_assemblies.py) script, which you can find in the [scripts directory](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/tree/main/scripts) of this repo.
+For this, I made the [`compare_assemblies.py`](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/blob/main/scripts/compare_assemblies.py) script, which you can find in the [scripts directory](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/tree/main/scripts) of this repo. Note that due to its dependency on the [edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python) package, this script will not run on Python 3.11 or later, so I recommend using Python 3.8-3.10.
 
 
 ## Usage
