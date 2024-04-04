@@ -285,11 +285,11 @@ bwa mem -t "$threads" -a trycycler_medaka.fasta reads_qc/illumina_2.fastq.gz > a
 ```
 Then run Polypolish's [insert size filter](https://github.com/rrwick/Polypolish/wiki/Insert-size-filter) to exclude alignments with incongruous insert sizes.
 ```bash
-polypolish_insert_filter.py --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam
+polypolish filter --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam
 ```
 Then run Polypolish with the filtered alignments. 
 ```bash
-polypolish trycycler_medaka.fasta filtered_1.sam filtered_2.sam > trycycler_medaka_polypolish.fasta
+polypolish polish trycycler_medaka.fasta filtered_1.sam filtered_2.sam > trycycler_medaka_polypolish.fasta
 rm *.bwt *.pac *.ann *.amb *.sa *.sam
 ```
 
